@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correction TD3 — Formulaires HTML5</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+  .lesson-box { background: var(--bg-surface); border: 1px dashed var(--line); border-radius: var(--radius-sm); padding: 12px 14px; margin: 10px 0; font-size: 13px; }
+  .lesson-box b { color: var(--c-js); }
+  .answer-box { background: var(--bg-surface); border-left: 3px solid var(--c-success); border-radius: var(--radius-sm); padding: 12px 14px; margin: 8px 0 4px; }
+  .q-num { font-family: var(--f-mono); font-weight:700; color: var(--c-html); }
+</style>
+</head>
+<body data-active="td3" data-title="td3-formulaires" style="--tag-color: var(--c-html)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-html)">
+      <span class="eyebrow">Correction de TD</span>
+      <h1>TD3 — Formulaires HTML5</h1>
+      <p class="page-subtitle">Correction complète : champs input, types avancés, select/textarea, boutons, fieldset et arbre DOM.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-html)" onclick="window.print()">🖨️ Imprimer la correction</button>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 1 — Structure d'un formulaire &amp; champs de base</div>
+
+    <p><span class="q-num">Q1-Q3.</span> Fichier inscription.html complet</p>
+    <div class="editor-card">
+      <div class="editor-titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="filename">inscription.html</span></div>
+      <div class="editor-body">
+<pre class="code-block"><span class="tag">&lt;form</span> <span class="attr">action=</span><span class="str">"#"</span> <span class="attr">method=</span><span class="str">"post"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"nom"</span><span class="tag">&gt;</span>Nom complet<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"text"</span> <span class="attr">id=</span><span class="str">"nom"</span> <span class="attr">name=</span><span class="str">"nom"</span> <span class="attr">required</span> <span class="attr">placeholder=</span><span class="str">"Ex: Ahmed Kamali"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"email"</span><span class="tag">&gt;</span>Adresse e-mail<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"email"</span> <span class="attr">id=</span><span class="str">"email"</span> <span class="attr">name=</span><span class="str">"email"</span> <span class="attr">required</span> <span class="attr">placeholder=</span><span class="str">"Ex: ak@fsr.ma"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"mdp"</span><span class="tag">&gt;</span>Mot de passe<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"password"</span> <span class="attr">id=</span><span class="str">"mdp"</span> <span class="attr">name=</span><span class="str">"mdp"</span> <span class="attr">minlength=</span><span class="str">"8"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"age"</span><span class="tag">&gt;</span>Âge<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"number"</span> <span class="attr">id=</span><span class="str">"age"</span> <span class="attr">name=</span><span class="str">"age"</span> <span class="attr">min=</span><span class="str">"18"</span> <span class="attr">max=</span><span class="str">"99"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"naissance"</span><span class="tag">&gt;</span>Date de naissance<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"date"</span> <span class="attr">id=</span><span class="str">"naissance"</span> <span class="attr">name=</span><span class="str">"naissance"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"tel"</span><span class="tag">&gt;</span>Téléphone<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"tel"</span> <span class="attr">id=</span><span class="str">"tel"</span> <span class="attr">name=</span><span class="str">"tel"</span> <span class="attr">placeholder=</span><span class="str">"06XXXXXXXX"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"site"</span><span class="tag">&gt;</span>Site web<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"url"</span> <span class="attr">id=</span><span class="str">"site"</span> <span class="attr">name=</span><span class="str">"site"</span> <span class="attr">placeholder=</span><span class="str">"https://..."</span><span class="tag">&gt;</span>
+
+  <span class="com">&lt;!-- Q3 : champ caché --&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"hidden"</span> <span class="attr">name=</span><span class="str">"source"</span> <span class="attr">value=</span><span class="str">"formulaire_web"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/form&gt;</span></pre>
+      </div>
+    </div>
+
+    <p><span class="q-num">Q3.</span> À quoi sert un champ caché ?</p>
+    <div class="answer-box">Il transmet une donnée au serveur SANS qu'elle soit visible ni modifiable par l'utilisateur — utile pour suivre l'origine d'un formulaire, un identifiant de session, un token CSRF, etc.</div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ b) &lt;form&gt;</td></tr>
+        <tr><td>QCM2</td><td>✅ c) post</td></tr>
+        <tr><td>QCM3</td><td>✅ b) required</td></tr>
+        <tr><td>QCM4</td><td>✅ c) type="email"</td></tr>
+        <tr><td>QCM5</td><td>✅ b) Invisible pour l'utilisateur mais inclus dans les données envoyées</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 2 — Types &lt;input&gt; avancés</div>
+    <pre class="code-block"><span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"recherche"</span><span class="tag">&gt;</span>Rechercher un produit<span class="tag">&lt;/label&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"search"</span> <span class="attr">id=</span><span class="str">"recherche"</span> <span class="attr">name=</span><span class="str">"recherche"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"budget"</span><span class="tag">&gt;</span>Budget<span class="tag">&lt;/label&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"range"</span> <span class="attr">id=</span><span class="str">"budget"</span> <span class="attr">min=</span><span class="str">"0"</span> <span class="attr">max=</span><span class="str">"1000"</span> <span class="attr">value=</span><span class="str">"500"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"couleur"</span><span class="tag">&gt;</span>Couleur préférée<span class="tag">&lt;/label&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"color"</span> <span class="attr">id=</span><span class="str">"couleur"</span><span class="tag">&gt;</span>
+
+<span class="com">&lt;!-- Q2 : centres d'intérêt --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"checkbox"</span> <span class="attr">id=</span><span class="str">"sport"</span> <span class="attr">name=</span><span class="str">"interets"</span> <span class="attr">value=</span><span class="str">"sport"</span> <span class="attr">checked</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"sport"</span><span class="tag">&gt;</span>Sport<span class="tag">&lt;/label&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"checkbox"</span> <span class="attr">id=</span><span class="str">"musique"</span> <span class="attr">name=</span><span class="str">"interets"</span> <span class="attr">value=</span><span class="str">"musique"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"musique"</span><span class="tag">&gt;</span>Musique<span class="tag">&lt;/label&gt;</span>
+
+<span class="com">&lt;!-- Q3 : genre (radio, même name) --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">id=</span><span class="str">"homme"</span> <span class="attr">name=</span><span class="str">"genre"</span> <span class="attr">value=</span><span class="str">"H"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"homme"</span><span class="tag">&gt;</span>Homme<span class="tag">&lt;/label&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">id=</span><span class="str">"femme"</span> <span class="attr">name=</span><span class="str">"genre"</span> <span class="attr">value=</span><span class="str">"F"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"femme"</span><span class="tag">&gt;</span>Femme<span class="tag">&lt;/label&gt;</span>
+
+<span class="com">&lt;!-- Q4 : upload photo, filtré aux images --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"file"</span> <span class="attr">accept=</span><span class="str">".jpg,.png,.gif"</span><span class="tag">&gt;</span></pre>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1 (p.2)</td><td>✅ b) type="search" peut avoir un style spécifique selon le navigateur (souvent une croix pour effacer)</td></tr>
+        <tr><td>QCM2 (p.3)</td><td>✅ c) min</td></tr>
+        <tr><td>QCM3 (p.3)</td><td>✅ c) Le même name</td></tr>
+        <tr><td>QCM4 (p.3)</td><td>✅ b) accept</td></tr>
+        <tr><td>QCM5 (p.3)</td><td>✅ c) Autant que souhaité</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 3 — &lt;select&gt; et &lt;textarea&gt;</div>
+    <pre class="code-block"><span class="tag">&lt;select</span> <span class="attr">name=</span><span class="str">"sujet"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value=</span><span class="str">""</span> <span class="attr">disabled</span> <span class="attr">selected</span><span class="tag">&gt;</span>-- Choisissez un sujet --<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value=</span><span class="str">"generale"</span><span class="tag">&gt;</span>Question générale<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value=</span><span class="str">"technique"</span><span class="tag">&gt;</span>Support technique<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value=</span><span class="str">"facturation"</span><span class="tag">&gt;</span>Facturation<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value=</span><span class="str">"partenariat"</span><span class="tag">&gt;</span>Partenariat<span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span>
+
+<span class="com">&lt;!-- Q2 : groupes d'options --&gt;</span>
+<span class="tag">&lt;select</span> <span class="attr">name=</span><span class="str">"pays"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;optgroup</span> <span class="attr">label=</span><span class="str">"Afrique"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option&gt;</span>Maroc<span class="tag">&lt;/option&gt;</span><span class="tag">&lt;option&gt;</span>Algérie<span class="tag">&lt;/option&gt;</span><span class="tag">&lt;option&gt;</span>Tunisie<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;/optgroup&gt;</span>
+  <span class="tag">&lt;optgroup</span> <span class="attr">label=</span><span class="str">"Europe"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option&gt;</span>France<span class="tag">&lt;/option&gt;</span><span class="tag">&lt;option&gt;</span>Espagne<span class="tag">&lt;/option&gt;</span><span class="tag">&lt;option&gt;</span>Allemagne<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;/optgroup&gt;</span>
+<span class="tag">&lt;/select&gt;</span>
+
+<span class="com">&lt;!-- Q3 : sélection multiple --&gt;</span>
+<span class="tag">&lt;select</span> <span class="attr">name=</span><span class="str">"langues"</span> <span class="attr">multiple</span> <span class="attr">size=</span><span class="str">"4"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option&gt;</span>Arabe<span class="tag">&lt;/option&gt;</span><span class="tag">&lt;option&gt;</span>Français<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option&gt;</span>Anglais<span class="tag">&lt;/option&gt;</span><span class="tag">&lt;option&gt;</span>Espagnol<span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span>
+
+<span class="com">&lt;!-- Q4 : zone de texte --&gt;</span>
+<span class="tag">&lt;textarea</span> <span class="attr">name=</span><span class="str">"message"</span> <span class="attr">rows=</span><span class="str">"5"</span> <span class="attr">cols=</span><span class="str">"50"</span> <span class="attr">placeholder=</span><span class="str">"Votre message..."</span> <span class="attr">maxlength=</span><span class="str">"500"</span><span class="tag">&gt;&lt;/textarea&gt;</span></pre>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1 (p.4)</td><td>✅ c) &lt;option&gt;</td></tr>
+        <tr><td>QCM2 (p.4)</td><td>✅ c) disabled</td></tr>
+        <tr><td>QCM3 (p.4)</td><td>✅ b) &lt;optgroup&gt;</td></tr>
+        <tr><td>QCM4 (p.4)</td><td>✅ c) multiple</td></tr>
+        <tr><td>QCM5 (p.4)</td><td>✅ d) rows</td></tr>
+        <tr><td>QCM6 (p.4)</td><td>✅ b) maxlength</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 4 — Boutons &amp; organisation avec fieldset/legend</div>
+
+    <p><span class="q-num">Q1.</span> Différence submit/button/reset</p>
+    <div class="answer-box">
+      <ul class="text-sm" style="margin:0;">
+        <li><code>&lt;input type="submit"&gt;</code> — soumet le formulaire, n'affiche qu'une chaîne via <code>value</code>.</li>
+        <li><code>&lt;button type="submit"&gt;</code> — soumet aussi le formulaire MAIS peut contenir du HTML enrichi (icône + texte).</li>
+        <li><code>&lt;input type="reset"&gt;</code> — réinitialise tous les champs à leur valeur initiale, sans rien envoyer.</li>
+      </ul>
+    </div>
+
+    <p><span class="q-num">Q2.</span> commande.html en trois sections</p>
+    <pre class="code-block"><span class="tag">&lt;form</span> <span class="attr">action=</span><span class="str">"#"</span> <span class="attr">method=</span><span class="str">"post"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;fieldset&gt;</span>
+    <span class="tag">&lt;legend&gt;</span>Informations personnelles<span class="tag">&lt;/legend&gt;</span>
+    <span class="tag">&lt;label&gt;</span>Nom <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"text"</span> <span class="attr">name=</span><span class="str">"nom"</span><span class="tag">&gt;&lt;/label&gt;</span>
+    <span class="tag">&lt;label&gt;</span>Prénom <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"text"</span> <span class="attr">name=</span><span class="str">"prenom"</span><span class="tag">&gt;&lt;/label&gt;</span>
+    <span class="tag">&lt;label&gt;</span>E-mail <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"email"</span> <span class="attr">name=</span><span class="str">"email"</span><span class="tag">&gt;&lt;/label&gt;</span>
+  <span class="tag">&lt;/fieldset&gt;</span>
+
+  <span class="tag">&lt;fieldset&gt;</span>
+    <span class="tag">&lt;legend&gt;</span>Adresse de livraison<span class="tag">&lt;/legend&gt;</span>
+    <span class="tag">&lt;label&gt;</span>Adresse <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"text"</span> <span class="attr">name=</span><span class="str">"adresse"</span><span class="tag">&gt;&lt;/label&gt;</span>
+    <span class="tag">&lt;label&gt;</span>Ville <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"text"</span> <span class="attr">name=</span><span class="str">"ville"</span><span class="tag">&gt;&lt;/label&gt;</span>
+    <span class="tag">&lt;label&gt;</span>Code postal <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"text"</span> <span class="attr">name=</span><span class="str">"cp"</span><span class="tag">&gt;&lt;/label&gt;</span>
+    <span class="tag">&lt;label&gt;</span>Pays
+      <span class="tag">&lt;select</span> <span class="attr">name=</span><span class="str">"pays"</span><span class="tag">&gt;</span><span class="tag">&lt;option&gt;</span>Maroc<span class="tag">&lt;/option&gt;</span><span class="tag">&lt;option&gt;</span>France<span class="tag">&lt;/option&gt;</span><span class="tag">&lt;/select&gt;</span>
+    <span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;/fieldset&gt;</span>
+
+  <span class="tag">&lt;fieldset&gt;</span>
+    <span class="tag">&lt;legend&gt;</span>Mode de paiement<span class="tag">&lt;/legend&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">id=</span><span class="str">"carte"</span> <span class="attr">name=</span><span class="str">"paiement"</span><span class="tag">&gt;</span><span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"carte"</span><span class="tag">&gt;</span>Carte bancaire<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">id=</span><span class="str">"virement"</span> <span class="attr">name=</span><span class="str">"paiement"</span><span class="tag">&gt;</span><span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"virement"</span><span class="tag">&gt;</span>Virement<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">id=</span><span class="str">"paypal"</span> <span class="attr">name=</span><span class="str">"paiement"</span><span class="tag">&gt;</span><span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"paypal"</span><span class="tag">&gt;</span>PayPal<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;textarea</span> <span class="attr">name=</span><span class="str">"commentaire"</span> <span class="attr">placeholder=</span><span class="str">"Commentaire..."</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+  <span class="tag">&lt;/fieldset&gt;</span>
+
+  <span class="tag">&lt;button</span> <span class="attr">type=</span><span class="str">"submit"</span><span class="tag">&gt;</span>Soumettre la commande<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"reset"</span> <span class="attr">value=</span><span class="str">"Réinitialiser"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/form&gt;</span></pre>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ c) &lt;button&gt; peut contenir du HTML (images, icônes, texte enrichi)</td></tr>
+        <tr><td>QCM2</td><td>✅ b) Remet tous les champs à leurs valeurs initiales</td></tr>
+        <tr><td>QCM3</td><td>✅ c) &lt;legend&gt;</td></tr>
+        <tr><td>QCM4</td><td>✅ b) À regrouper visuellement et sémantiquement des champs liés</td></tr>
+        <tr><td>QCM5</td><td>✅ c) type="button"</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 5 — Modélisation de l'arbre DOM</div>
+    <p>À partir du code HTML donné, l'arbre DOM se construit ainsi (parent → enfants) :</p>
+    <div class="mindmap-wrap" style="text-align:center; padding: 24px;">
+      <pre class="text-sm" style="text-align:left; display:inline-block; font-family:var(--f-mono); line-height:2;">html
+├── head
+│   └── title ("Page")
+└── body
+    ├── h1 ("Titre")
+    └── p ("Texte")</pre>
+    </div>
+    <div class="lesson-box"><b>Méthode de dessin :</b> chaque balise = un cercle. Une flèche part du parent vers chaque enfant direct. <code>html</code> est toujours la racine ; <code>head</code> et <code>body</code> sont ses deux seuls enfants directs.</div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">📋 Leçons extraites de ce TD</div>
+    <div class="card card-tagged" style="--tag-color:var(--c-html)">
+      <ul class="text-sm" style="margin:0;">
+        <li>name (groupement radio) vs id (identifiant unique) — confusion fréquente, source d'erreur n°1 de ce TD.</li>
+        <li>checkbox = multi-sélection, radio = mono-sélection — à ne jamais confondre dans les exercices pratiques.</li>
+        <li>fieldset/legend sont rarement utilisés spontanément par les étudiants alors qu'ils sont souvent exigés.</li>
+        <li><strong>Classification :</strong> si l'arbre DOM (Ex5) pose problème → revoir Ch.2 section structure avant l'examen.</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

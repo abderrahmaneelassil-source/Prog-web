@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correction TD2 — Langage HTML5 Partie 1</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+  .lesson-box { background: var(--bg-surface); border: 1px dashed var(--line); border-radius: var(--radius-sm); padding: 12px 14px; margin: 10px 0; font-size: 13px; }
+  .lesson-box b { color: var(--c-js); }
+  .answer-box { background: var(--bg-surface); border-left: 3px solid var(--c-success); border-radius: var(--radius-sm); padding: 12px 14px; margin: 8px 0 4px; }
+  .q-num { font-family: var(--f-mono); font-weight:700; color: var(--c-html); }
+</style>
+</head>
+<body data-active="td2" data-title="td2-html5-partie1" style="--tag-color: var(--c-html)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-html)">
+      <span class="eyebrow">Correction de TD</span>
+      <h1>TD2 — Langage HTML5 (Partie 1)</h1>
+      <p class="page-subtitle">Correction complète : structure, balises sémantiques, liens, listes, images et tableaux.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-html)" onclick="window.print()">🖨️ Imprimer la correction</button>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 1 — Structure d'un document HTML5</div>
+
+    <p><span class="q-num">Q1.</span> Squelette HTML5 valide complet</p>
+    <div class="editor-card">
+      <div class="editor-titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="filename">correction-ex1.html</span></div>
+      <div class="editor-body">
+<pre class="code-block"><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang=</span><span class="str">"fr"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset=</span><span class="str">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Ma première page HTML<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Bienvenue dans le monde du Web !<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+      </div>
+    </div>
+
+    <p><span class="q-num">Q2.</span> Rôle de <code>&lt;meta charset="UTF-8"&gt;</code></p>
+    <div class="answer-box">Cette balise définit l'encodage des caractères du document. Sans elle, les caractères accentués (é, à, ç) risquent de s'afficher de façon corrompue (mojibake) selon le navigateur et le système d'exploitation du visiteur.</div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th><th>Justification courte</th></tr>
+        <tr><td>QCM1</td><td>✅ C) &lt;!DOCTYPE html&gt;</td><td>Syntaxe HTML5 exacte, sans espace ni majuscule sur "DOCTYPE html"</td></tr>
+        <tr><td>QCM2</td><td>✅ B) &lt;head&gt;</td><td>Contient titre, encodage, liens CSS — tout l'invisible</td></tr>
+        <tr><td>QCM3</td><td>✅ A) &lt;html&gt;</td><td>lang s'applique à tout le document, donc sur la racine</td></tr>
+        <tr><td>QCM4</td><td>✅ C) charset</td><td>meta charset="UTF-8" — attribut dédié à l'encodage</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 2 — Balises sémantiques : titres et paragraphes</div>
+
+    <p><span class="q-num">Q1.</span> Page représentant le plan d'un cours</p>
+    <pre class="code-block"><span class="tag">&lt;h1&gt;</span>Programmation Web 1<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;h2&gt;</span>Chapitre 2 : Langage HTML5<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;h3&gt;</span>Section 1 : Structure d'un document<span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;p&gt;</span>HTML est le langage de structuration du Web.<span class="tag">&lt;br&gt;</span>
+Il définit le contenu et l'organisation d'une page.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;hr&gt;</span>
+<span class="tag">&lt;p&gt;</span>Fin de la section 1.<span class="tag">&lt;/p&gt;</span></pre>
+
+    <p><span class="q-num">Q2.</span> Différence entre &lt;br&gt; et &lt;p&gt;</p>
+    <div class="answer-box">
+      <code>&lt;br&gt;</code> insère un simple saut de ligne SANS créer de nouveau bloc — le texte reste dans le même paragraphe visuel. <code>&lt;p&gt;</code> crée un nouveau bloc de paragraphe, avec un espacement automatique avant/après.<br>
+      <em>Exemple :</em> <code>Ligne 1&lt;br&gt;Ligne 2</code> = deux lignes très rapprochées dans un seul bloc, alors que <code>&lt;p&gt;Para 1&lt;/p&gt;&lt;p&gt;Para 2&lt;/p&gt;</code> = deux blocs nettement séparés.
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ A) &lt;h1&gt;</td></tr>
+        <tr><td>QCM2</td><td>✅ B) Une balise inline qui insère un saut de ligne</td></tr>
+        <tr><td>QCM3</td><td>✅ C) &lt;hr&gt;</td></tr>
+        <tr><td>QCM4</td><td>✅ C) 6</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 3 — Mise en forme du texte</div>
+
+    <p><span class="q-num">Q1.</span> Réécriture avec les balises appropriées</p>
+    <pre class="code-block">Le langage <span class="tag">&lt;strong&gt;</span>HTML5<span class="tag">&lt;/strong&gt;</span> est <span class="tag">&lt;em&gt;</span>essentiel<span class="tag">&lt;/em&gt;</span> pour le développement web.
+La balise <span class="tag">&lt;del&gt;</span>ancienne<span class="tag">&lt;/del&gt;</span> a été remplacée par une nouvelle.
+La formule chimique de l'eau est H<span class="tag">&lt;sub&gt;</span>2<span class="tag">&lt;/sub&gt;</span>O et E=mc<span class="tag">&lt;sup&gt;</span>2<span class="tag">&lt;/sup&gt;</span>.
+Le <span class="tag">&lt;code&gt;</span>&amp;lt;p&amp;gt;<span class="tag">&lt;/code&gt;</span> est un exemple de balise de paragraphe.</pre>
+
+    <p><span class="q-num">Q2.</span> strong/b et em/i</p>
+    <div class="answer-box">Voir <a href="resume-ch2.html">résumé Ch.2</a> — <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code> portent un SENS (importance, emphase) compris par les lecteurs d'écran et le SEO. <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code> ne sont que visuels, sans signification supplémentaire.</div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ C) &lt;strong&gt;</td></tr>
+        <tr><td>QCM2</td><td>✅ B) Mettre du texte en surbrillance (fond jaune par défaut)</td></tr>
+        <tr><td>QCM3</td><td>✅ A) H&lt;sub&gt;2&lt;/sub&gt;O</td></tr>
+        <tr><td>QCM4</td><td>✅ C) Afficher du code informatique avec une police monospace</td></tr>
+        <tr><td>QCM5</td><td>✅ B) &lt;del&gt; et &lt;ins&gt;</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 4 — Liens hypertextes</div>
+
+    <p><span class="q-num">Q1.</span> Page avec les 4 types de liens demandés</p>
+    <pre class="code-block"><span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"https://www.google.com"</span> <span class="attr">target=</span><span class="str">"_blank"</span> <span class="attr">title=</span><span class="str">"Aller sur Google"</span><span class="tag">&gt;</span>Google<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"https://developer.mozilla.org"</span><span class="tag">&gt;</span>MDN<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"#contact"</span><span class="tag">&gt;</span>Aller au contact<span class="tag">&lt;/a&gt;</span>
+
+<span class="tag">&lt;section</span> <span class="attr">id=</span><span class="str">"contact"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>Contact<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;/section&gt;</span></pre>
+
+    <p><span class="q-num">Q2.</span> Différence entre les valeurs de target</p>
+    <div class="answer-box">
+      <code>_self</code> = même onglet (défaut) · <code>_blank</code> = nouvel onglet · <code>_parent</code> = ouvre dans le cadre (frame) parent du cadre actuel · <code>_top</code> = ouvre dans toute la fenêtre, sortant de toute structure de frames imbriquées.
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ C) href</td></tr>
+        <tr><td>QCM2</td><td>✅ B) target="_blank"</td></tr>
+        <tr><td>QCM3</td><td>✅ B) &lt;a href="#section1"&gt;</td></tr>
+        <tr><td>QCM4</td><td>✅ C) Afficher une info-bulle au survol du lien</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 5 — Listes HTML</div>
+    <pre class="code-block"><span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span>HTML<span class="tag">&lt;/li&gt;</span><span class="tag">&lt;li&gt;</span>CSS<span class="tag">&lt;/li&gt;</span><span class="tag">&lt;li&gt;</span>JavaScript<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span>
+
+<span class="tag">&lt;ol&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Créer le fichier HTML<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Ajouter le CSS<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Ajouter le JavaScript<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+
+<span class="tag">&lt;dl&gt;</span>
+  <span class="tag">&lt;dt&gt;</span>HTML<span class="tag">&lt;/dt&gt;</span><span class="tag">&lt;dd&gt;</span>Langage de structuration<span class="tag">&lt;/dd&gt;</span>
+  <span class="tag">&lt;dt&gt;</span>CSS<span class="tag">&lt;/dt&gt;</span><span class="tag">&lt;dd&gt;</span>Langage de style<span class="tag">&lt;/dd&gt;</span>
+  <span class="tag">&lt;dt&gt;</span>JavaScript<span class="tag">&lt;/dt&gt;</span><span class="tag">&lt;dd&gt;</span>Langage de comportement<span class="tag">&lt;/dd&gt;</span>
+<span class="tag">&lt;/dl&gt;</span></pre>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ A) &lt;ul&gt;</td></tr>
+        <tr><td>QCM2</td><td>✅ C) &lt;dt&gt;</td></tr>
+        <tr><td>QCM3 (p.5)</td><td>✅ B) &lt;li&gt;</td></tr>
+        <tr><td>QCM4 (p.5)</td><td>✅ B) Des numéros (1, 2, 3...) par défaut</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 6 — Images</div>
+    <pre class="code-block"><span class="tag">&lt;img</span> <span class="attr">src=</span><span class="str">"photo.jpg"</span> <span class="attr">width=</span><span class="str">"300"</span> <span class="attr">height=</span><span class="str">"200"</span> <span class="attr">alt=</span><span class="str">"Photo de profil"</span> <span class="attr">title=</span><span class="str">"Mon profil"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;img</span> <span class="attr">src=</span><span class="str">"https://www.w3schools.com/html/img_girl.jpg"</span> <span class="attr">alt=</span><span class="str">"Portrait d'une jeune fille"</span> <span class="attr">width=</span><span class="str">"50%"</span><span class="tag">&gt;</span></pre>
+    <div class="answer-box">
+      <strong>Pourquoi alt est obligatoire (2 raisons) :</strong>
+      <ol class="text-sm">
+        <li>Accessibilité : les lecteurs d'écran utilisés par les malvoyants lisent ce texte à voix haute.</li>
+        <li>Référencement (SEO) et résilience : si l'image ne se charge pas, le texte alternatif s'affiche à la place, et les moteurs de recherche indexent ce texte.</li>
+      </ol>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ A) src</td></tr>
+        <tr><td>QCM2</td><td>✅ B) Obligatoire pour l'accessibilité et le SEO</td></tr>
+        <tr><td>QCM3</td><td>✅ B) width="400"</td></tr>
+        <tr><td>QCM4</td><td>✅ A) Une balise vide (orpheline), elle n'a pas de balise fermante</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Exercice 7 — Tableaux HTML</div>
+    <pre class="code-block"><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;caption&gt;</span>Notes du semestre 1<span class="tag">&lt;/caption&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;th&gt;</span>Étudiant<span class="tag">&lt;/th&gt;</span><span class="tag">&lt;th&gt;</span>HTML<span class="tag">&lt;/th&gt;</span><span class="tag">&lt;th&gt;</span>CSS<span class="tag">&lt;/th&gt;</span><span class="tag">&lt;th&gt;</span>JavaScript<span class="tag">&lt;/th&gt;</span><span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;td&gt;</span>Ahmed<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>16<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>14<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>18<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;td&gt;</span>Sara<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>15<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>17<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>12<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;td&gt;</span>Youssef<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>13<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>11<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>16<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+  <span class="tag">&lt;tfoot&gt;</span>
+    <span class="tag">&lt;tr&gt;</span><span class="tag">&lt;td&gt;</span>Moyenne<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>14.67<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>14<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;td&gt;</span>15.33<span class="tag">&lt;/td&gt;</span><span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tfoot&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+    <div class="answer-box">
+      <strong>th vs td :</strong> <code>&lt;th&gt;</code> = cellule d'EN-TÊTE (gras et centrée par défaut, sémantique forte). <code>&lt;td&gt;</code> = cellule de DONNÉES standard.<br>
+      <strong>thead/tbody/tfoot :</strong> ils structurent sémantiquement le tableau (en-tête/corps/pied), ce qui facilite le style CSS ciblé, l'accessibilité, et permet au navigateur de garder l'en-tête visible lors du défilement sur de grands tableaux.
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ B) &lt;caption&gt;</td></tr>
+        <tr><td>QCM2</td><td>✅ C) &lt;tr&gt;</td></tr>
+        <tr><td>QCM3</td><td>✅ B) &lt;th&gt; est une cellule d'en-tête (gras, centré), &lt;td&gt; est une cellule de données</td></tr>
+        <tr><td>QCM4</td><td>✅ C) &lt;tbody&gt;</td></tr>
+        <tr><td>QCM5</td><td>✅ B) colspan="2"</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">📋 Leçons extraites de ce TD</div>
+    <div class="card card-tagged" style="--tag-color:var(--c-html)">
+      <ul class="text-sm" style="margin:0;">
+        <li>strong/em vs b/i revient à CHAQUE TD HTML — fixer cette distinction définitivement ici.</li>
+        <li>alt sur &lt;img&gt; n'est jamais facultatif en pratique professionnelle — toujours le citer en examen.</li>
+        <li>thead/tbody/tfoot + th/td : souvent oubliés au profit de tr/td seuls — pourtant fréquemment demandés.</li>
+        <li><strong>Classification :</strong> si Exercices 1-4 OK mais 6-7 hésitants → Compris mais fragile, à refaire dans une semaine.</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

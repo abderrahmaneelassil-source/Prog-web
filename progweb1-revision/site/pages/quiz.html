@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — 100 questions</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-active="qz" data-title="quiz-100-questions" style="--tag-color: var(--c-js)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-js)">
+      <span class="eyebrow">Auto-évaluation</span>
+      <h1>Quiz — 100 questions</h1>
+      <p class="page-subtitle">QCM corrigés et expliqués sur les 4 chapitres. Clique une réponse pour la valider immédiatement — chaque question se verrouille après une tentative.</p>
+    </div>
+
+    <div id="quiz-toolbar" class="no-print">
+      <span class="filter-chip active" data-filter="all" onclick="setFilter('all')" style="background:var(--ink); color:#0d1117;">Tous (100)</span>
+      <span class="filter-chip" data-filter="1" onclick="setFilter('1')" style="border-color:var(--c-web)">Ch.1 Web</span>
+      <span class="filter-chip" data-filter="2" onclick="setFilter('2')" style="border-color:var(--c-html)">Ch.2 HTML5</span>
+      <span class="filter-chip" data-filter="3" onclick="setFilter('3')" style="border-color:var(--c-css)">Ch.3 CSS3</span>
+      <span class="filter-chip" data-filter="4" onclick="setFilter('4')" style="border-color:var(--c-js)">Ch.4 JS</span>
+      <span id="quiz-score"></span>
+      <button class="btn" style="margin-left:auto;" onclick="resetQuiz()">↺ Recommencer</button>
+      <button class="btn btn-primary" style="--tag-color:var(--c-js)" onclick="window.print()">🖨️ Imprimer</button>
+    </div>
+
+    <div id="quiz-list"></div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+<script src="../js/quiz.js"></script>
+</body>
+</html>

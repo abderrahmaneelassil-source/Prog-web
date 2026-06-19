@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examens — En attente</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-active="exam" data-title="examens" style="--tag-color: var(--c-danger)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-danger)">
+      <span class="eyebrow">En attente de fichiers</span>
+      <h1>Annales d'examens</h1>
+      <p class="page-subtitle">Les corrections de Rattrapage 2024, Normale 2024 et "Prog C2" seront ajoutées ici dès que les fichiers seront disponibles.</p>
+    </div>
+
+    <div class="callout callout-trap">
+      <div class="callout-icon">⚠</div>
+      <div>
+        <div class="callout-title">Fichiers introuvables</div>
+        <div class="callout-body">
+          Les trois fichiers mentionnés — <code>Rattrapage2024.pdf</code>, <code>Prog C2.pdf</code> et <code>Normale2024.pdf</code> — n'ont pas été trouvés dans le projet ni dans les fichiers déposés. Seuls les 4 chapitres de cours, les 5 TD et les 3 TP étaient disponibles au moment de la construction de ce site.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-danger)">Comment compléter cette section</div>
+    <div class="card">
+      <ol class="text-sm">
+        <li>Dépose les 3 fichiers PDF d'examen dans la conversation ou dans le projet.</li>
+        <li>Demande la correction complète selon la méthode en 8 phases (lecture stratégique → typage de l'exercice → rappel du cours → brouillon → vérification → rédaction → leçons → classification).</li>
+        <li>La page sera regénérée avec les corrections et ajoutée au menu <code>examens/</code>, puis redéployée sur Vercel.</li>
+      </ol>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-danger)">En attendant : maximise tes annales internes</div>
+    <p class="text-sm text-dim">Toutes les corrections de TD disponibles fonctionnent comme un substitut d'annales : elles couvrent les exercices types (rédigés + QCM) sur les 4 chapitres, avec la même logique de pièges qu'un examen.</p>
+    <div class="grid-3">
+      <a href="td1.html" class="chapter-card" style="--tag-color:var(--c-web)"><div class="chapter-num">TD1</div><h3>Fonctionnement du Web</h3></a>
+      <a href="td3.html" class="chapter-card" style="--tag-color:var(--c-html)"><div class="chapter-num">TD3</div><h3>Formulaires HTML5</h3></a>
+      <a href="td5.html" class="chapter-card" style="--tag-color:var(--c-js)"><div class="chapter-num">TD5</div><h3>JS — DOM &amp; Événements</h3></a>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

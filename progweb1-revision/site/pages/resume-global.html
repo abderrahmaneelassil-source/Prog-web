@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synthèse complète du module</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-active="rg" data-title="synthese-module" style="--tag-color: var(--c-purple)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-purple)">
+      <span class="eyebrow">Vue d'ensemble</span>
+      <h1>Synthèse complète du module</h1>
+      <p class="page-subtitle">Le module Programmation Web 1 en une seule page : découpage, fil conducteur entre les 4 chapitres, et comment ils s'articulent pour construire une page web complète.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-purple)" onclick="window.print()">🖨️ Imprimer la synthèse</button>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-purple)">Découpage du module</div>
+    <div class="grid-4">
+      <div class="card card-tagged" style="--tag-color:var(--c-web)">
+        <div class="chapter-num">CH.1</div>
+        <h4 class="mt-0">Introduction au Web</h4>
+        <p class="text-sm text-dim">Comment une page voyage du serveur jusqu'à l'écran : client/serveur, HTTP, URL, front/back-end.</p>
+      </div>
+      <div class="card card-tagged" style="--tag-color:var(--c-html)">
+        <div class="chapter-num">CH.2</div>
+        <h4 class="mt-0">Langage HTML5</h4>
+        <p class="text-sm text-dim">Le squelette : structure, sémantique, listes, liens, formulaires de saisie.</p>
+      </div>
+      <div class="card card-tagged" style="--tag-color:var(--c-css)">
+        <div class="chapter-num">CH.3</div>
+        <h4 class="mt-0">Langage CSS3</h4>
+        <p class="text-sm text-dim">L'habillage : sélecteurs, box model, positionnement, Flexbox, transitions.</p>
+      </div>
+      <div class="card card-tagged" style="--tag-color:var(--c-js)">
+        <div class="chapter-num">CH.4</div>
+        <h4 class="mt-0">JavaScript &amp; DOM</h4>
+        <p class="text-sm text-dim">Le comportement : variables, contrôle, fonctions, sélection et modification du DOM, événements.</p>
+      </div>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-purple)">Le fil conducteur</div>
+    <div class="card">
+      <p>Les 4 chapitres suivent un seul fil logique, celui de la <strong>construction d'une page web réelle</strong> :</p>
+      <ol class="text-sm">
+        <li><strong>Le navigateur demande une page</strong> (Ch.1) → le serveur répond avec du HTML.</li>
+        <li><strong>Le HTML structure le contenu</strong> (Ch.2) → titres, paragraphes, listes, formulaires.</li>
+        <li><strong>Le CSS habille cette structure</strong> (Ch.3) → couleurs, espacement, mise en page, responsive.</li>
+        <li><strong>Le JavaScript rend la page interactive</strong> (Ch.4) → réagit aux clics, modifie le contenu en direct.</li>
+      </ol>
+      <p class="text-sm text-dim">Cette logique explique pourquoi le cours suit cet ordre, et pourquoi les examens mélangent souvent les 4 chapitres dans un seul exercice de « page complète ».</p>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-purple)">★ Les idées rares qui relient les chapitres</div>
+    <div class="callout callout-star">
+      <div class="callout-icon">★</div>
+      <div>
+        <div class="callout-title">Les 3 couches sont indépendantes mais complémentaires</div>
+        <div class="callout-body">HTML seul suffit pour afficher du contenu (sans style). CSS l'embellit. JavaScript le rend interactif. On peut tester chaque couche séparément — un bon réflexe de débogage en examen pratique.</div>
+      </div>
+    </div>
+    <div class="callout callout-star">
+      <div class="callout-icon">★</div>
+      <div>
+        <div class="callout-title">Même logique d'attribut/valeur partout</div>
+        <div class="callout-body">HTML (<code>attribut="valeur"</code>), CSS (<code>propriété: valeur;</code>) et JS (<code>element.propriete = valeur</code>) suivent tous la même logique clé→valeur. Comprendre ce parallèle accélère l'apprentissage des 3 langages.</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-purple)">Tableau de correspondance rapide</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Besoin</th><th>Chapitre</th><th>Outil</th></tr>
+        <tr><td>Comprendre pourquoi une page met du temps à charger</td><td>1</td><td>DevTools → Network</td></tr>
+        <tr><td>Structurer un formulaire d'inscription</td><td>2</td><td><code>&lt;form&gt;</code> + types <code>&lt;input&gt;</code></td></tr>
+        <tr><td>Centrer un bloc à l'écran</td><td>3</td><td><code>margin:auto</code> ou Flexbox</td></tr>
+        <tr><td>Valider un formulaire avant envoi</td><td>4</td><td><code>addEventListener("submit", ...)</code></td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-purple)">Liens utiles</div>
+    <div class="grid-4 no-print">
+      <a href="resume-ch1.html" class="chapter-card" style="--tag-color:var(--c-web)"><div class="chapter-num">CH.1</div><h3>Résumé complet</h3></a>
+      <a href="resume-ch2.html" class="chapter-card" style="--tag-color:var(--c-html)"><div class="chapter-num">CH.2</div><h3>Résumé complet</h3></a>
+      <a href="resume-ch3.html" class="chapter-card" style="--tag-color:var(--c-css)"><div class="chapter-num">CH.3</div><h3>Résumé complet</h3></a>
+      <a href="resume-ch4.html" class="chapter-card" style="--tag-color:var(--c-js)"><div class="chapter-num">CH.4</div><h3>Résumé complet</h3></a>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

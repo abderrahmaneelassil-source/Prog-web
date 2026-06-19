@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priorités d'examen</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-active="pri" data-title="priorites-examen" style="--tag-color: var(--c-html)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-html)">
+      <span class="eyebrow">Stratégie de révision</span>
+      <h1>Priorités d'examen</h1>
+      <p class="page-subtitle">Où concentrer ton énergie de révision plutôt que de tout réviser à plat. Pourcentages estimés à partir du volume horaire du cours, de la densité des TD et de la fréquence des notions dans les QCM.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-html)" onclick="window.print()">🖨️ Imprimer</button>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Poids estimé par chapitre</div>
+    <div class="card">
+      <div class="priority-row">
+        <div class="priority-label">Ch.2 — HTML5</div>
+        <div class="priority-track"><div class="priority-fill" style="width:30%; --tag-color:var(--c-html)"></div></div>
+        <div class="priority-pct">30%</div>
+      </div>
+      <div class="priority-row">
+        <div class="priority-label">Ch.3 — CSS3</div>
+        <div class="priority-track"><div class="priority-fill" style="width:30%; --tag-color:var(--c-css)"></div></div>
+        <div class="priority-pct">30%</div>
+      </div>
+      <div class="priority-row">
+        <div class="priority-label">Ch.4 — JavaScript</div>
+        <div class="priority-track"><div class="priority-fill" style="width:25%; --tag-color:var(--c-js)"></div></div>
+        <div class="priority-pct">25%</div>
+      </div>
+      <div class="priority-row">
+        <div class="priority-label">Ch.1 — Introduction au Web</div>
+        <div class="priority-track"><div class="priority-fill" style="width:15%; --tag-color:var(--c-web)"></div></div>
+        <div class="priority-pct">15%</div>
+      </div>
+    </div>
+    <p class="text-sm text-dim">Basé sur le volume horaire officiel du module (Cours 20h / TD 14h / TP 12h, cf. descriptif) : HTML5 et CSS3 concentrent le plus gros volume de TD et TP pratiques, donc le plus de probabilité d'exercices d'application à l'examen.</p>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Top thèmes à réviser en priorité absolue</div>
+    <div class="grid-2">
+      <div class="card card-tagged" style="--tag-color:var(--c-css)">
+        <h4 class="mt-0">🔴 Critique — Box Model CSS</h4>
+        <p class="text-sm text-dim">Calcul de largeur totale (width + padding + border). Erreur n°1 sur les exercices de mise en page. À maîtriser parfaitement avant tout le reste.</p>
+      </div>
+      <div class="card card-tagged" style="--tag-color:var(--c-js)">
+        <h4 class="mt-0">🔴 Critique — Sélection et modification du DOM</h4>
+        <p class="text-sm text-dim">querySelector/querySelectorAll, textContent/innerHTML, addEventListener. Présent dans presque tous les exercices pratiques de JS.</p>
+      </div>
+      <div class="card card-tagged" style="--tag-color:var(--c-html)">
+        <h4 class="mt-0">🟠 Important — Formulaires HTML5</h4>
+        <p class="text-sm text-dim">Types d'input, name vs id, fieldset/legend, GET vs POST. Sujet très exploité en TP et TD (TD3 entier dessus).</p>
+      </div>
+      <div class="card card-tagged" style="--tag-color:var(--c-css)">
+        <h4 class="mt-0">🟠 Important — Flexbox</h4>
+        <p class="text-sm text-dim">justify-content vs align-items, flex-wrap, flex:1. Base de toute mise en page CSS moderne enseignée dans ce module.</p>
+      </div>
+      <div class="card card-tagged" style="--tag-color:var(--c-web)">
+        <h4 class="mt-0">🟡 Modéré — Anatomie d'une URL et codes HTTP</h4>
+        <p class="text-sm text-dim">Décomposition d'URL et codes 200/404/500 reviennent systématiquement en première question de TD/examen.</p>
+      </div>
+      <div class="card card-tagged" style="--tag-color:var(--c-js)">
+        <h4 class="mt-0">🟡 Modéré — Structures de contrôle JS</h4>
+        <p class="text-sm text-dim">for/while, break/continue, opérateurs de comparaison (== vs ===). Base nécessaire avant tout exercice de logique.</p>
+      </div>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Méthode d'utilisation de cette page</div>
+    <div class="card">
+      <ol class="text-sm">
+        <li>Commence par les sujets <strong>🔴 critiques</strong> — ce sont les pièges qui apparaissent dans presque chaque TD ET chaque QCM.</li>
+        <li>Puis les <strong>🟠 importants</strong> — fort volume horaire, exercices pratiques fréquents.</li>
+        <li>Termine par les <strong>🟡 modérés</strong> — bon rendement mais moins risqué de tout perdre dessus.</li>
+        <li>Utilise le <a href="quiz.html">quiz filtré par chapitre</a> pour vérifier ta maîtrise réelle, pas ton impression de maîtrise.</li>
+      </ol>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correction TD4 — Langage CSS3</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+  .lesson-box { background: var(--bg-surface); border: 1px dashed var(--line); border-radius: var(--radius-sm); padding: 12px 14px; margin: 10px 0; font-size: 13px; }
+  .lesson-box b { color: var(--c-js); }
+  .answer-box { background: var(--bg-surface); border-left: 3px solid var(--c-success); border-radius: var(--radius-sm); padding: 12px 14px; margin: 8px 0 4px; }
+  .q-num { font-family: var(--f-mono); font-weight:700; color: var(--c-css); }
+</style>
+</head>
+<body data-active="td4" data-title="td4-css3" style="--tag-color: var(--c-css)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-css)">
+      <span class="eyebrow">Correction de TD</span>
+      <h1>TD4 — Langage CSS3</h1>
+      <p class="page-subtitle">Correction complète : intégration, sélecteurs, propriétés courantes, positionnement, Flexbox, transitions.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-css)" onclick="window.print()">🖨️ Imprimer la correction</button>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">Exercice 1 — Syntaxe et intégration du CSS</div>
+
+    <p><span class="q-num">Q1.</span> CSS inline — texte bleu</p>
+    <pre class="code-block"><span class="tag">&lt;p</span> <span class="attr">style=</span><span class="str">"color: blue;"</span><span class="tag">&gt;</span>Texte en bleu<span class="tag">&lt;/p&gt;</span></pre>
+
+    <p><span class="q-num">Q2.</span> CSS interne — h1 centré vert foncé</p>
+    <pre class="code-block"><span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;style&gt;</span>
+    <span class="prop">h1</span> { <span class="prop">text-align</span>: center; <span class="prop">color</span>: darkgreen; }
+  <span class="tag">&lt;/style&gt;</span>
+<span class="tag">&lt;/head&gt;</span></pre>
+
+    <p><span class="q-num">Q3.</span> CSS externe — style.css</p>
+    <pre class="code-block"><span class="com">/* style.css */</span>
+<span class="prop">body</span> {
+  <span class="prop">background-color</span>: #fofofo;
+  <span class="prop">font-family</span>: Arial;
+}</pre>
+    <p class="text-sm">Lien dans le HTML : <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> dans <code>&lt;head&gt;</code>.</p>
+
+    <p><span class="q-num">Q4.</span> Méthode recommandée pour un projet multi-pages</p>
+    <div class="answer-box">Le <strong>CSS externe</strong> est recommandé car un seul fichier <code>.css</code> peut être lié à toutes les pages du site : toute modification de style se répercute automatiquement partout, sans dupliquer le code. C'est la base de la maintenabilité d'un projet professionnel.</div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ b) &lt;p style="color:red;"&gt;</td></tr>
+        <tr><td>QCM2</td><td>✅ c) Dans &lt;head&gt;</td></tr>
+        <tr><td>QCM3</td><td>✅ c) &lt;link rel="stylesheet" href="style.css"&gt;</td></tr>
+        <tr><td>QCM4</td><td>✅ c) CSS inline</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">Exercice 2 — Sélecteurs CSS, classes et identifiants</div>
+
+    <pre class="code-block"><span class="com">/* Q1 */</span>
+<span class="prop">p</span> { <span class="prop">font-style</span>: italic; }
+
+<span class="com">/* Q2 */</span>
+<span class="prop">.important</span> { <span class="prop">color</span>: red; <span class="prop">font-weight</span>: bold; }
+<span class="com">/* &lt;p class="important"&gt; appliqué à 2 paragraphes */</span>
+
+<span class="com">/* Q3 */</span>
+<span class="prop">#entete</span> { <span class="prop">text-align</span>: center; <span class="prop">font-size</span>: 28px; }
+
+<span class="com">/* Q4 */</span>
+<span class="prop">*</span> { <span class="prop">margin</span>: 0; <span class="prop">padding</span>: 0; }
+
+<span class="com">/* Q5 : sélecteur descendant */</span>
+<span class="prop">nav a</span> { <span class="prop">color</span>: white; }
+
+<span class="com">/* Q6 : sélecteur d'attribut */</span>
+<span class="prop">input[type="email"]</span> { <span class="prop">border</span>: 1px solid blue; }</pre>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ c) #titre</td></tr>
+        <tr><td>QCM2</td><td>✅ c) div p { }</td></tr>
+        <tr><td>QCM3</td><td>✅ b) .note { }</td></tr>
+        <tr><td>QCM4</td><td>✅ c) input[type="checkbox"] { }</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">Exercice 3 — Propriétés CSS courantes</div>
+
+    <pre class="code-block"><span class="com">/* Q1 */</span>
+<span class="prop">div</span> {
+  <span class="prop">width</span>: 300px; <span class="prop">height</span>: 150px;
+  <span class="prop">background-color</span>: lightblue;
+  <span class="prop">border</span>: 2px solid navy;
+  <span class="prop">padding</span>: 20px;
+  <span class="prop">margin</span>: 30px auto;
+}
+
+<span class="com">/* Q2 */</span>
+<span class="prop">h2</span> {
+  <span class="prop">font-family</span>: Georgia;
+  <span class="prop">font-size</span>: 24px;
+  <span class="prop">color</span>: #333333;
+  <span class="prop">text-decoration</span>: underline;
+}
+
+<span class="com">/* Q4 */</span>
+<span class="prop">.cercle</span> { <span class="prop">width</span>: 100px; <span class="prop">height</span>: 100px; <span class="prop">border-radius</span>: 50%; }</pre>
+
+    <p><span class="q-num">Q3.</span> Largeur totale occupée</p>
+    <div class="answer-box">
+      <strong>Méthode :</strong> avec <code>box-sizing</code> par défaut (content-box), largeur totale = width + padding(g+d) + border(g+d).<br>
+      <strong>Calcul :</strong> 200 + (10×2) + (5×2) = 200 + 20 + 10 = <strong>230px</strong>.
+    </div>
+    <div class="lesson-box"><b>Piège classique :</b> beaucoup d'étudiants oublient de compter le padding ET la bordure des DEUX côtés (gauche+droite), pas juste un côté.</div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ c) padding</td></tr>
+        <tr><td>QCM2</td><td>✅ b) bold</td></tr>
+        <tr><td>QCM3</td><td>✅ b) border-radius</td></tr>
+        <tr><td>QCM4</td><td>✅ a) margin: auto;</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">Exercice 4 — Positionnement CSS</div>
+
+    <pre class="code-block"><span class="com">/* Q1 */</span>
+<span class="prop">.decale</span> { <span class="prop">position</span>: relative; <span class="prop">top</span>: 20px; <span class="prop">left</span>: 30px; }
+
+<span class="com">/* Q2 */</span>
+<span class="prop">.parent</span> { <span class="prop">position</span>: relative; }
+<span class="prop">.enfant</span> { <span class="prop">position</span>: absolute; <span class="prop">bottom</span>: 0; <span class="prop">right</span>: 0; }
+
+<span class="com">/* Q3 */</span>
+<span class="prop">.navbar</span> {
+  <span class="prop">position</span>: fixed; <span class="prop">top</span>: 0; <span class="prop">width</span>: 100%;
+  <span class="prop">background</span>: #333; <span class="prop">height</span>: 50px;
+}
+
+<span class="com">/* Q5 */</span>
+<span class="prop">.sticky-el</span> { <span class="prop">position</span>: sticky; <span class="prop">top</span>: 10px; }</pre>
+
+    <p><span class="q-num">Q4.</span> absolute vs fixed en une phrase chacun</p>
+    <div class="answer-box">
+      <strong>absolute :</strong> se positionne par rapport à son ancêtre positionné le plus proche, et défile AVEC la page si cet ancêtre n'est pas fixe.<br>
+      <strong>fixed :</strong> se positionne par rapport à la fenêtre du navigateur et reste immobile même quand la page défile.
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ d) fixed</td></tr>
+        <tr><td>QCM2</td><td>✅ b) L'ancêtre positionné le plus proche (ou &lt;html&gt; si aucun)</td></tr>
+        <tr><td>QCM3</td><td>✅ c) relative</td></tr>
+        <tr><td>QCM4</td><td>✅ b) Une valeur de top, bottom, left ou right</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">Exercice 5 — Mise en page avec Flexbox</div>
+
+    <pre class="code-block"><span class="com">/* Q1 */</span>
+<span class="prop">.conteneur</span> {
+  <span class="prop">display</span>: flex;
+  <span class="prop">justify-content</span>: center;
+  <span class="prop">align-items</span>: center;
+  <span class="prop">gap</span>: 15px;
+  <span class="prop">height</span>: 200px;
+}
+
+<span class="com">/* Q2 */</span>
+<span class="prop">.conteneur</span> {
+  <span class="prop">display</span>: flex;
+  <span class="prop">flex-direction</span>: column;
+  <span class="prop">align-items</span>: center;
+}
+
+<span class="com">/* Q3 : barre latérale + contenu */</span>
+<span class="prop">.layout</span> { <span class="prop">display</span>: flex; }
+<span class="prop">.sidebar</span> { <span class="prop">width</span>: 200px; }
+<span class="prop">.contenu</span> { <span class="prop">flex</span>: 1; }
+
+<span class="com">/* Q5 */</span>
+<span class="prop">.navbar</span> { <span class="prop">display</span>: flex; <span class="prop">justify-content</span>: space-between; }</pre>
+
+    <p><span class="q-num">Q4.</span> order: -1 sur le 3e item</p>
+    <div class="answer-box">Par défaut tous les items ont <code>order: 0</code>. Donner <code>order: -1</code> au 3ème item le fait s'afficher EN PREMIER, car les items flex sont triés par leur valeur d'order croissante, indépendamment de leur position dans le HTML.</div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ c) display: flex</td></tr>
+        <tr><td>QCM2</td><td>✅ c) Avec le premier et dernier collés aux bords, espace entre les autres</td></tr>
+        <tr><td>QCM3</td><td>✅ b) align-items</td></tr>
+        <tr><td>QCM4</td><td>✅ c) flex: 1</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">Exercice 6 — Transitions et effets de survol</div>
+
+    <pre class="code-block"><span class="com">/* Q1 */</span>
+<span class="prop">.bouton</span> {
+  <span class="prop">background-color</span>: steelblue;
+  <span class="prop">transition</span>: background-color 0.4s;
+}
+<span class="prop">.bouton:hover</span> { <span class="prop">background-color</span>: darkblue; }
+
+<span class="com">/* Q2 */</span>
+<span class="prop">.carte</span> {
+  <span class="prop">box-shadow</span>: 0 2px 6px rgba(0,0,0,0.15);
+  <span class="prop">transition</span>: box-shadow 0.3s ease;
+}
+<span class="prop">.carte:hover</span> { <span class="prop">box-shadow</span>: 0 8px 20px rgba(0,0,0,0.3); }
+
+<span class="com">/* Q4 */</span>
+<span class="prop">.carte:hover</span> {
+  <span class="prop">transform</span>: translateY(-5px);
+  <span class="prop">transition</span>: transform 0.3s ease;
+}
+
+<span class="com">/* Q5 */</span>
+<span class="prop">.cercle:hover</span> {
+  <span class="prop">transform</span>: rotate(360deg);
+  <span class="prop">transition</span>: transform 1s linear;
+}</pre>
+
+    <p><span class="q-num">Q3.</span> Lien de navigation avec bordure progressive</p>
+    <pre class="code-block"><span class="prop">.lien-nav</span> {
+  <span class="prop">color</span>: #333;
+  <span class="prop">border-bottom</span>: 2px solid transparent;
+  <span class="prop">transition</span>: color 0.3s, border-color 0.3s;
+}
+<span class="prop">.lien-nav:hover</span> { <span class="prop">color</span>: steelblue; <span class="prop">border-color</span>: steelblue; }</pre>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ c) :hover</td></tr>
+        <tr><td>QCM2</td><td>✅ b) transition: background-color 0.3s ease;</td></tr>
+        <tr><td>QCM3</td><td>✅ c) linear</td></tr>
+        <tr><td>QCM4</td><td>✅ b) Agrandir légèrement l'élément</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">📋 Leçons extraites de ce TD</div>
+    <div class="card card-tagged" style="--tag-color:var(--c-css)">
+      <ul class="text-sm" style="margin:0;">
+        <li>Le calcul de largeur du box model (Ex.3 Q3) est LE piège n°1 — refaire des calculs similaires jusqu'à automatisme.</li>
+        <li>absolute vs fixed vs sticky se confondent facilement — toujours se demander "par rapport à quoi ?".</li>
+        <li>justify-content (axe principal) vs align-items (axe secondaire) — dessiner les deux axes au brouillon aide énormément.</li>
+        <li><strong>Classification :</strong> si tu hésites encore sur le Box Model → Non maîtrisé, à refaire dans 2 jours impérativement.</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

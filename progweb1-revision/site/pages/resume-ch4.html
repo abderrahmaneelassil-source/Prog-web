@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 4 — JavaScript &amp; DOM</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-active="r4" data-title="ch4-javascript" style="--tag-color: var(--c-js)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="layout-with-toc">
+      <div>
+        <div class="page-header" style="--tag-color: var(--c-js)">
+          <span class="eyebrow">Chapitre 4 / 4</span>
+          <h1>JavaScript — DOM et interactions</h1>
+          <p class="page-subtitle">Pourquoi ce chapitre compte : c'est ce qui transforme une page statique en application. La majorité des bugs d'examen viennent de confusions de méthodes (== vs ===, textContent vs innerHTML) plutôt que de la logique elle-même.</p>
+        </div>
+
+        <div class="btn-row no-print">
+          <button class="btn btn-primary" style="--tag-color:var(--c-js)" onclick="window.print()">🖨️ Imprimer ce résumé</button>
+        </div>
+
+        <div class="section-title" id="idees-rares" style="--tag-color:var(--c-js)">★ Idées que la majorité des étudiants ignorent</div>
+
+        <div class="callout callout-trap">
+          <div class="callout-icon">⚠</div>
+          <div>
+            <div class="callout-title">== vs === : le piège n°1 du langage</div>
+            <div class="callout-body"><code>"5" == 5</code> → <code>true</code> (conversion automatique de type). <code>"5" === 5</code> → <code>false</code> (types différents, aucune conversion). Toujours préférer <code>===</code> pour éviter des bugs silencieux difficiles à détecter.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-star">
+          <div class="callout-icon">★</div>
+          <div>
+            <div class="callout-title">const n'est pas vraiment "constant"</div>
+            <div class="callout-body"><code>const</code> empêche seulement de RÉASSIGNER la variable. Si elle contient un tableau ou un objet, son CONTENU reste modifiable : <code>const arr=[1,2]; arr.push(3);</code> fonctionne très bien.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-star">
+          <div class="callout-icon">★</div>
+          <div>
+            <div class="callout-title">Pourquoi &lt;script&gt; se place avant &lt;/body&gt;</div>
+            <div class="callout-body">Si le script s'exécute avant que le HTML soit chargé, <code>document.querySelector()</code> renvoie <code>null</code> pour des éléments pas encore créés. Placer le script en fin de body garantit que le DOM existe déjà.</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-js)">1. Bases du langage</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Mode</th><th>Caractéristique</th></tr>
+            <tr><td>Interprétation (JS)</td><td>Exécution ligne par ligne, erreurs détectées pendant l'exécution, plus flexible</td></tr>
+            <tr><td>Compilation (ex. C)</td><td>Traduction complète avant exécution, erreurs détectées avant, plus rapide à l'exécution</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-js)">2. Variables, types, opérateurs</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Mot-clé</th><th>Portée</th><th>Réassignable ?</th></tr>
+            <tr><td><code>var</code></td><td>Fonction (ignore les blocs {})</td><td>Oui — déconseillé aujourd'hui</td></tr>
+            <tr><td><code>let</code></td><td>Bloc {} (if, for, etc.)</td><td>Oui</td></tr>
+            <tr><td><code>const</code></td><td>Bloc {}</td><td>Non (mais contenu d'objet/tableau modifiable)</td></tr>
+          </table>
+        </div>
+        <pre class="code-block"><span class="kw">let</span> a = <span class="kw">10</span>, b = <span class="kw">3</span>;
+console.log(a + b);   <span class="com">// 13 — addition</span>
+console.log(a % b);   <span class="com">// 1  — modulo (reste de la division)</span>
+console.log(a ** b);  <span class="com">// 1000 — puissance</span>
+
+<span class="kw">let</span> prenom = <span class="str">"Ahmed"</span>;
+console.log(`Bonjour ${prenom}`); <span class="com">// template literal</span></pre>
+
+        <div class="section-title" style="--tag-color:var(--c-js)">3. Structures de contrôle</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Structure</th><th>Usage</th></tr>
+            <tr><td><code>if / else if / else</code></td><td>Exécution conditionnelle</td></tr>
+            <tr><td><code>for</code></td><td>Boucle quand le nombre d'itérations est connu</td></tr>
+            <tr><td><code>while</code></td><td>Boucle tant qu'une condition est vraie (nombre d'itérations inconnu)</td></tr>
+            <tr><td><code>break</code></td><td>Sort complètement de la boucle</td></tr>
+            <tr><td><code>continue</code></td><td>Passe à l'itération suivante sans arrêter la boucle</td></tr>
+          </table>
+        </div>
+        <pre class="code-block"><span class="kw">for</span> (<span class="kw">let</span> compteur = <span class="kw">0</span>; compteur &lt; <span class="kw">3</span>; compteur++) {
+  console.log(compteur); <span class="com">// 0, 1, 2</span>
+}</pre>
+
+        <div class="section-title" style="--tag-color:var(--c-js)">4. Fonctions</div>
+        <p>Deux étapes obligatoires : <strong>1) Définir</strong> (nom, paramètres, instructions, valeur de retour) puis <strong>2) Appeler</strong> (nom + arguments).</p>
+        <pre class="code-block"><span class="kw">function</span> addition(a, b) {
+  <span class="kw">return</span> a + b;
+}
+console.log(addition(<span class="kw">2</span>, <span class="kw">3</span>)); <span class="com">// appel → 5</span></pre>
+
+        <div class="section-title" style="--tag-color:var(--c-js)">5-7. Le DOM : sélection, contenu, attributs, style</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Méthode</th><th>Retourne</th></tr>
+            <tr><td><code>getElementById("id")</code></td><td>Un seul élément (sans #)</td></tr>
+            <tr><td><code>querySelector(".classe")</code></td><td>Le PREMIER élément correspondant (avec sélecteur CSS)</td></tr>
+            <tr><td><code>querySelectorAll(".classe")</code></td><td>TOUS les éléments — une NodeList</td></tr>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Propriété/Méthode</th><th>Effet</th></tr>
+            <tr><td><code>element.textContent = "..."</code></td><td>Remplace le texte brut — les balises insérées ne sont PAS interprétées</td></tr>
+            <tr><td><code>element.innerHTML = "..."</code></td><td>Remplace le contenu — les balises insérées SONT interprétées et rendues</td></tr>
+            <tr><td><code>setAttribute(nom, valeur)</code></td><td>Modifie un attribut HTML</td></tr>
+            <tr><td><code>getAttribute(nom)</code></td><td>Lit la valeur actuelle d'un attribut</td></tr>
+            <tr><td><code>classList.add() / remove() / toggle()</code></td><td>Gère les classes CSS dynamiquement</td></tr>
+            <tr><td><code>element.style.propriete = "valeur"</code></td><td>Modifie le style inline (camelCase : backgroundColor)</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-js)">8. Les événements</div>
+        <pre class="code-block"><span class="kw">let</span> champ = document.getElementById(<span class="str">"prenom"</span>);
+<span class="kw">let</span> resultat = document.getElementById(<span class="str">"salutation"</span>);
+
+champ.addEventListener(<span class="str">"input"</span>, <span class="kw">function</span> () {
+  <span class="kw">let</span> valeur = champ.value;
+  resultat.textContent = <span class="str">"Bonjour, "</span> + valeur;
+});</pre>
+        <div class="def-block">
+          <div class="def-term">addEventListener(type, fonction)</div>
+          <div class="def-text">Méthode standard pour réagir à un événement (click, input, submit...). Permet d'attacher PLUSIEURS gestionnaires au même événement, contrairement à <code>onclick=</code> qui écrase les précédents.</div>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-js)">Résumé express</div>
+        <div class="card card-tagged" style="--tag-color:var(--c-js)">
+          <ul class="text-sm" style="margin:0;">
+            <li>Toujours préférer <code>let</code>/<code>const</code> à <code>var</code>, et <code>===</code> à <code>==</code>.</li>
+            <li><code>querySelector</code> = premier élément, <code>querySelectorAll</code> = tous.</li>
+            <li><code>textContent</code> = texte brut, <code>innerHTML</code> = HTML interprété.</li>
+            <li><code>addEventListener</code> est la méthode standard pour gérer les interactions.</li>
+          </ul>
+        </div>
+
+      </div>
+      <nav class="toc no-print">
+        <div class="toc-title">Sur cette page</div>
+        <a href="#idees-rares">★ Idées rares</a>
+        <a href="#">1. Bases du langage</a>
+        <a href="#">2. Variables / opérateurs</a>
+        <a href="#">3. Structures de contrôle</a>
+        <a href="#">4. Fonctions</a>
+        <a href="#">5-7. Le DOM</a>
+        <a href="#">8. Événements</a>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correction TD1 — Fonctionnement du Web</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+  .lesson-box { background: var(--bg-surface); border: 1px dashed var(--line); border-radius: var(--radius-sm); padding: 12px 14px; margin: 10px 0; font-size: 13px; }
+  .lesson-box b { color: var(--c-js); }
+  .answer-box { background: var(--bg-surface); border-left: 3px solid var(--c-success); border-radius: var(--radius-sm); padding: 12px 14px; margin: 8px 0 4px; }
+  .q-num { font-family: var(--f-mono); font-weight:700; color: var(--c-web); }
+</style>
+</head>
+<body data-active="td1" data-title="td1-fonctionnement-web" style="--tag-color: var(--c-web)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-web)">
+      <span class="eyebrow">Correction de TD</span>
+      <h1>TD1 — Fonctionnement du Web</h1>
+      <p class="page-subtitle">Correction complète : exercices rédigés + QCM, méthode + réponse + piège + leçon pour chacun.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-web)" onclick="window.print()">🖨️ Imprimer la correction</button>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">Exercice 1 — Le Web et son évolution</div>
+
+    <p><span class="q-num">Q1.</span> Différence entre Internet et le Web ?</p>
+    <div class="answer-box">
+      <strong>Méthode :</strong> question de définition — donner les deux définitions puis l'exemple qui les distingue.<br>
+      <strong>Réponse :</strong> Internet est l'infrastructure réseau mondiale (câbles, routeurs, serveurs) qui relie les ordinateurs entre eux. Le Web est un service qui circule SUR cette infrastructure : un système de pages reliées par des liens hypertexte, consultées via un navigateur. Exemple : on peut utiliser Internet pour envoyer un email (service différent du Web) sans jamais ouvrir un navigateur.
+    </div>
+    <div class="lesson-box"><b>Piège évité :</b> répondre "ce sont la même chose" — erreur la plus fréquente sur cette question.</div>
+
+    <p><span class="q-num">Q2.</span> Tableau de l'évolution du Web</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Génération</th><th>Caractéristique principale</th><th>Exemple</th></tr>
+        <tr><td>Web 1.0</td><td>Pages statiques, lecture seule, pas d'interaction</td><td>Sites vitrines des années 1990</td></tr>
+        <tr><td>Web 2.0</td><td>Participation active des utilisateurs</td><td>Blogs, réseaux sociaux, Wikipédia</td></tr>
+        <tr><td>Web 3.0</td><td>Web sémantique, données structurées, IA naissante</td><td>Moteurs de recherche intelligents</td></tr>
+        <tr><td>Web 4.0</td><td>IA généralisée, immersif, décentralisé</td><td>Assistants IA, VR/AR, blockchain/DApps</td></tr>
+      </table>
+    </div>
+
+    <p><span class="q-num">Q3.</span> [QCM] Quelle affirmation est correcte ?</p>
+    <div class="answer-box">✅ <strong>C.</strong> Internet est l'infrastructure réseau mondiale sur laquelle le Web s'appuie.</div>
+
+    <p><span class="q-num">Q4.</span> [QCM] Le Web 2.0 se caractérise principalement par :</p>
+    <div class="answer-box">✅ <strong>B.</strong> La participation active des utilisateurs (blogs, réseaux sociaux, wikis).</div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">Exercice 2 — Le modèle Client / Serveur</div>
+
+    <p><span class="q-num">Q5.</span> Rôle de chaque acteur</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Acteur</th><th>Rôle</th></tr>
+        <tr><td>Navigateur Web</td><td>Client — envoie les requêtes HTTP et affiche (rend) les réponses reçues</td></tr>
+        <tr><td>Serveur Web</td><td>Reçoit les requêtes, traite la demande, renvoie la ressource (HTML/CSS/JS/image)</td></tr>
+        <tr><td>Réseau (Internet)</td><td>Achemine les requêtes et réponses entre client et serveur</td></tr>
+      </table>
+    </div>
+
+    <p><span class="q-num">Q6.</span> Étapes chronologiques quand on tape www.fsr.ac.ma</p>
+    <div class="answer-box">
+      <strong>Méthode :</strong> reproduire les 5 étapes vues en cours, dans l'ordre, avec le vocabulaire exact.<br>
+      <strong>Réponse :</strong>
+      <ol class="text-sm">
+        <li>Le navigateur envoie le nom de domaine au DNS pour obtenir l'adresse IP du serveur.</li>
+        <li>Le DNS retourne l'adresse IP correspondante (DNS Lookup).</li>
+        <li>Le navigateur envoie une requête HTTP GET au serveur à cette IP.</li>
+        <li>Le serveur traite la requête et renvoie une réponse HTTP (code 200 + contenu HTML).</li>
+        <li>Le navigateur interprète le HTML/CSS/JS reçu et affiche (rend) la page à l'écran.</li>
+      </ol>
+    </div>
+
+    <p><span class="q-num">Q7.</span> [QCM] Qui initie la communication ?</p>
+    <div class="answer-box">✅ <strong>B.</strong> Le client.</div>
+
+    <p><span class="q-num">Q8.</span> [QCM] Le serveur envoie au client :</p>
+    <div class="answer-box">✅ <strong>B.</strong> Des ressources (HTML, CSS, images...) en réponse à une requête.</div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">Exercice 3 — Le protocole HTTP</div>
+
+    <p><span class="q-num">Q9.</span> HTTP vs HTTPS</p>
+    <div class="answer-box">
+      <strong>Réponse :</strong> HTTP (HyperText Transfer Protocol) = protocole de communication standard du Web. HTTPS = sa version sécurisée (Secure), les données sont chiffrées via TLS/SSL avant transmission. HTTP utilise le port 80, HTTPS le port 443.
+    </div>
+
+    <p><span class="q-num">Q10.</span> Méthodes HTTP</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Méthode</th><th>Description</th></tr>
+        <tr><td><code>GET</code></td><td>Récupère/lit une ressource sans la modifier</td></tr>
+        <tr><td><code>POST</code></td><td>Envoie des données au serveur (création)</td></tr>
+        <tr><td><code>PUT</code></td><td>Met à jour une ressource existante</td></tr>
+        <tr><td><code>DELETE</code></td><td>Supprime une ressource</td></tr>
+      </table>
+    </div>
+
+    <p><span class="q-num">Q11.</span> Codes de réponse HTTP</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Code</th><th>Signification</th></tr>
+        <tr><td>200</td><td>OK — requête traitée avec succès</td></tr>
+        <tr><td>404</td><td>Not Found — ressource introuvable</td></tr>
+        <tr><td>500</td><td>Internal Server Error — erreur côté serveur</td></tr>
+        <tr><td>301</td><td>Moved Permanently — redirection permanente</td></tr>
+      </table>
+    </div>
+
+    <p><span class="q-num">Q12.</span> Décomposition d'une requête HTTP</p>
+    <div class="example-block">GET /index.html HTTP/1.1
+Host: www.fsr.ac.ma
+Accept: text/html</div>
+    <div class="answer-box">
+      <strong>Réponse :</strong>
+      <ul class="text-sm">
+        <li><code>GET</code> = méthode HTTP utilisée</li>
+        <li><code>/index.html</code> = chemin de la ressource demandée</li>
+        <li><code>HTTP/1.1</code> = version du protocole</li>
+        <li><code>Host:</code> = nom de domaine du serveur ciblé</li>
+        <li><code>Accept:</code> = type de contenu accepté par le client en réponse</li>
+      </ul>
+    </div>
+
+    <p><span class="q-num">Q13.</span> [QCM] Méthode pour récupérer une ressource :</p>
+    <div class="answer-box">✅ <strong>C.</strong> GET</div>
+
+    <p><span class="q-num">Q14.</span> [QCM] Méthode généralement utilisée pour soumettre un formulaire :</p>
+    <div class="answer-box">✅ <strong>B.</strong> POST</div>
+
+    <p><span class="q-num">Q15.</span> [QCM] Le code 404 indique :</p>
+    <div class="answer-box">✅ <strong>C.</strong> La ressource demandée n'a pas été trouvée.</div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">Exercice 4 — Structure d'une URL</div>
+
+    <p><span class="q-num">Q16.</span> Définition d'une URL</p>
+    <div class="answer-box"><strong>Réponse :</strong> Une URL (Uniform Resource Locator) est l'adresse unique qui identifie et permet de localiser une ressource précise sur le Web.</div>
+
+    <p><span class="q-num">Q17.</span> Décomposition de <code>https://www.fsr.ac.ma:443/cours/web/td1.html?session=2&lang=fr#section3</code></p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Composant</th><th>Valeur</th></tr>
+        <tr><td>Protocole</td><td><code>https://</code></td></tr>
+        <tr><td>Nom de domaine</td><td><code>www.fsr.ac.ma</code></td></tr>
+        <tr><td>Port</td><td><code>443</code></td></tr>
+        <tr><td>Chemin</td><td><code>/cours/web/td1.html</code></td></tr>
+        <tr><td>Paramètres</td><td><code>session=2&lang=fr</code></td></tr>
+        <tr><td>Ancre</td><td><code>section3</code></td></tr>
+      </table>
+    </div>
+
+    <p><span class="q-num">Q18.</span> [QCM] URL signifie :</p>
+    <div class="answer-box">✅ <strong>A.</strong> Uniform Resource Locator</div>
+
+    <p><span class="q-num">Q19.</span> [QCM] Port par défaut pour HTTP :</p>
+    <div class="answer-box">✅ <strong>D.</strong> 80 <span class="text-dim">(piège : 443 est HTTPS, pas HTTP)</span></div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">Exercice 4 (suite) — Structure d'un site web</div>
+
+    <p><span class="q-num">Q20.</span> Pourquoi organiser les fichiers en dossiers distincts ?</p>
+    <div class="answer-box">
+      <strong>Réponse (2 raisons) :</strong>
+      <ol class="text-sm">
+        <li>Maintenance facilitée : on retrouve immédiatement un fichier selon son type (tout le CSS dans css/, etc.).</li>
+        <li>Collaboration en équipe : plusieurs développeurs peuvent travailler sur des dossiers différents sans conflit.</li>
+      </ol>
+    </div>
+    <div class="lesson-box"><b>Piège évité :</b> penser que c'est une obligation technique du navigateur — c'est une convention professionnelle, pas une règle du langage.</div>
+
+    <p><span class="q-num">Q21.</span> Identification des fichiers de l'arborescence</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Fichier/Dossier</th><th>Type de ressource</th><th>Rôle</th></tr>
+        <tr><td><code>index.html</code></td><td>Fichier HTML</td><td>Page d'accueil — structure et contenu</td></tr>
+        <tr><td><code>style.css</code></td><td>Fichier CSS</td><td>Mise en forme visuelle de la page</td></tr>
+        <tr><td><code>app.js</code></td><td>Fichier JavaScript</td><td>Comportement et interactivité</td></tr>
+        <tr><td><code>logo.png</code></td><td>Image</td><td>Ressource graphique affichée dans la page</td></tr>
+      </table>
+    </div>
+
+    <p><span class="q-num">Q22.</span> Site statique vs dynamique</p>
+    <div class="answer-box">
+      <strong>Réponse :</strong> Un site statique sert toujours le même contenu HTML, identique pour tous les visiteurs (ex. page de présentation d'entreprise). Un site dynamique génère le contenu à la volée, souvent personnalisé selon l'utilisateur (ex. fil d'actualité Facebook, différent pour chaque compte).
+    </div>
+
+    <p><span class="q-num">Q23.</span> [QCM] Page d'accueil par défaut :</p>
+    <div class="answer-box">✅ <strong>C.</strong> index.html</div>
+
+    <p><span class="q-num">Q24.</span> [QCM] Un site statique est un site dont :</p>
+    <div class="answer-box">✅ <strong>C.</strong> Le contenu est fixe et ne change pas selon les interactions utilisateur.</div>
+
+    <p><span class="q-num">Q25.</span> [QCM] Fichier pour la mise en forme visuelle :</p>
+    <div class="answer-box">✅ <strong>C.</strong> .css</div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">Exercice 5 — Front-end et Back-end</div>
+
+    <p><span class="q-num">Q26.</span> Définitions en une phrase</p>
+    <div class="answer-box">
+      <strong>Front-end :</strong> la partie d'une application visible et manipulée par l'utilisateur dans le navigateur (HTML/CSS/JS).<br>
+      <strong>Back-end :</strong> la partie invisible exécutée sur le serveur, qui gère les données, la logique métier et la sécurité.
+    </div>
+
+    <p><span class="q-num">Q27.</span> Schéma d'interaction Front/Back via HTTP</p>
+    <div class="lesson-box">
+      <b>Méthode :</b> Navigateur (front) → requête HTTP → Serveur web → transmet au Serveur d'application (back) → interroge la Base de données → réponse remonte par le même chemin jusqu'au navigateur qui affiche le résultat.
+    </div>
+
+    <p><span class="q-num">Q28.</span> [QCM] Front-end désigne :</p>
+    <div class="answer-box">✅ <strong>B.</strong> La partie visible et interactive côté navigateur de l'utilisateur.</div>
+
+    <p><span class="q-num">Q29.</span> [QCM] Technologie exclusivement Front-end :</p>
+    <div class="answer-box">✅ <strong>D.</strong> CSS</div>
+
+    <p><span class="q-num">Q30.</span> [QCM] Le Back-end est responsable de :</p>
+    <div class="answer-box">✅ <strong>C.</strong> Le traitement des données, la logique métier et la communication avec la base de données.</div>
+
+    <p><span class="q-num">Q31.</span> [QCM] Un développeur Full-stack est :</p>
+    <div class="answer-box">✅ <strong>B.</strong> Un développeur maîtrisant à la fois le Front-end et le Back-end.</div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">Exercice 6 — Éditeurs de code et outils du navigateur</div>
+
+    <p><span class="q-num">Q32.</span> Trois éditeurs de code</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Éditeur</th><th>Caractéristique</th></tr>
+        <tr><td>VS Code</td><td>Gratuit, extensible, très utilisé en entreprise</td></tr>
+        <tr><td>Sublime Text</td><td>Léger et rapide, idéal petits projets</td></tr>
+        <tr><td>WebStorm</td><td>IDE complet payant, spécialisé JavaScript</td></tr>
+      </table>
+    </div>
+
+    <p><span class="q-num">Q33.</span> Utilité de l'inspecteur d'éléments — 3 cas concrets</p>
+    <div class="answer-box">
+      <ol class="text-sm">
+        <li>Vérifier pourquoi un style CSS ne s'applique pas comme prévu (debug visuel en direct).</li>
+        <li>Tester des modifications HTML/CSS sans toucher au fichier source.</li>
+        <li>Diagnostiquer une erreur JavaScript via la Console.</li>
+      </ol>
+    </div>
+
+    <p><span class="q-num">Q34.</span> Informations par onglet DevTools</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Onglet</th><th>Informations</th></tr>
+        <tr><td>Elements/Inspecteur</td><td>Code HTML/CSS en direct, modification live</td></tr>
+        <tr><td>Console</td><td>Erreurs JS, exécution de commandes JS</td></tr>
+        <tr><td>Network/Réseau</td><td>Requêtes HTTP, temps de chargement, taille des fichiers</td></tr>
+        <tr><td>Sources</td><td>Fichiers sources du site, débogage pas-à-pas</td></tr>
+      </table>
+    </div>
+
+    <p><span class="q-num">Q35.</span> [QCM] Afficher l'inspecteur :</p>
+    <div class="answer-box">✅ <strong>C.</strong> F12 ou clic droit → "Inspecter"</div>
+
+    <p><span class="q-num">Q36.</span> [QCM] Avantage d'un éditeur de code vs Notepad :</p>
+    <div class="answer-box">✅ <strong>B.</strong> Il offre la coloration syntaxique, l'autocomplétion et la détection d'erreurs.</div>
+
+    <p><span class="q-num">Q37.</span> [QCM] L'onglet Elements permet de :</p>
+    <div class="answer-box">✅ <strong>A.</strong> Voir et modifier le code HTML et CSS de la page en temps réel.</div>
+
+    <p><span class="q-num">Q38.</span> [QCM] L'onglet Network permet de :</p>
+    <div class="answer-box">✅ <strong>B.</strong> Voir les requêtes HTTP effectuées par la page (fichiers chargés, temps de chargement).</div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">📋 Leçons extraites de ce TD</div>
+    <div class="card card-tagged" style="--tag-color:var(--c-web)">
+      <ul class="text-sm" style="margin:0;">
+        <li>Internet et Web sont systématiquement confondus — toujours vérifier que la réponse distingue infrastructure vs service.</li>
+        <li>Les ports 80/443 sont un piège récurrent sur tout le module, pas seulement ce TD.</li>
+        <li>GET/POST et leurs usages reviennent dans le chapitre formulaires (TD3) — bien les maîtriser ici sert pour la suite.</li>
+        <li><strong>Classification :</strong> si tu as eu juste sur Q3,Q7,Q13,Q19 → Maîtrisé. Sinon → à refaire dans 2 jours après relecture du résumé Ch.1.</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

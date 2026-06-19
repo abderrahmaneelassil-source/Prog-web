@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 1 — Introduction au Web</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>:root{}</style>
+</head>
+<body data-active="r1" data-title="ch1-intro-web" style="--tag-color: var(--c-web)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="layout-with-toc">
+      <div>
+        <div class="page-header" style="--tag-color: var(--c-web)">
+          <span class="eyebrow">Chapitre 1 / 4</span>
+          <h1>Introduction au Web</h1>
+          <p class="page-subtitle">Pourquoi ce chapitre compte : c'est la carte mentale de tout le module — comprendre comment une page arrive de nulle part jusqu'à votre écran explique pourquoi HTML, CSS et JS existent séparément.</p>
+        </div>
+
+        <div class="btn-row no-print">
+          <button class="btn btn-primary" style="--tag-color:var(--c-web)" onclick="window.print()">🖨️ Imprimer ce résumé</button>
+        </div>
+
+        <!-- IDÉES RARES -->
+        <div class="section-title" id="idees-rares" style="--tag-color:var(--c-web)">★ Idées que la majorité des étudiants ignorent</div>
+
+        <div class="callout callout-star">
+          <div class="callout-icon">★</div>
+          <div>
+            <div class="callout-title">Internet ≠ Web</div>
+            <div class="callout-body">Internet est l'infrastructure mondiale (câbles, routeurs, serveurs). Le Web n'est qu'UN des services qui circulent dessus (avec l'email, le FTP, etc.). Beaucoup d'étudiants répondent « ce sont la même chose » en examen — c'est faux et c'est une question piège classique.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-star">
+          <div class="callout-icon">★</div>
+          <div>
+            <div class="callout-title">L'organisation des dossiers n'est pas une obligation technique</div>
+            <div class="callout-body">Séparer <code>css/</code>, <code>js/</code>, <code>images/</code> ne change RIEN au fonctionnement du navigateur (un site avec tout dans un seul dossier fonctionne aussi). C'est une convention professionnelle pour la maintenance — souvent confondu avec une règle obligatoire du langage.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-icon">⚠</div>
+          <div>
+            <div class="callout-title">Piège du port HTTPS</div>
+            <div class="callout-body">Port 80 = HTTP. Port 443 = HTTPS. L'inversion des deux est l'erreur la plus fréquente sur les QCM de ce chapitre.</div>
+          </div>
+        </div>
+
+        <!-- SECTION 1 -->
+        <div class="section-title" style="--tag-color:var(--c-web)">1. Le fonctionnement du Web</div>
+
+        <div class="def-block">
+          <div class="def-term">Qu'est-ce que le Web ?</div>
+          <div class="def-text">Un système accessible via Internet, constitué de pages web stockées sur des serveurs et reliées entre elles par des liens hypertexte, permettant de naviguer d'une page à l'autre à l'aide d'un navigateur.</div>
+        </div>
+
+        <p><strong>Modèle Client / Serveur</strong> — le client (navigateur) envoie toujours la requête en premier ; le serveur ne fait que répondre.</p>
+
+        <div class="example-block">Étape 1 : Saisie URL    → https://www.fsr.ac.ma
+Étape 2 : DNS Lookup    → www.fsr.ac.ma = 93.184.216.34 (adresse IP)
+Étape 3 : Requête HTTP  → GET /index.html HTTP/1.1
+Étape 4 : Réponse HTTP  → 200 OK + contenu HTML
+Étape 5 : Rendu         → Page affichée dans le navigateur</div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Code HTTP</th><th>Signification</th></tr>
+            <tr><td><code>200</code></td><td>OK — la requête a réussi</td></tr>
+            <tr><td><code>301</code></td><td>Redirection permanente</td></tr>
+            <tr><td><code>404</code></td><td>Ressource non trouvée</td></tr>
+            <tr><td><code>500</code></td><td>Erreur interne du serveur</td></tr>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Méthode HTTP</th><th>Rôle</th></tr>
+            <tr><td><code>GET</code></td><td>Récupérer une ressource (lecture)</td></tr>
+            <tr><td><code>POST</code></td><td>Envoyer des données (ex. formulaire)</td></tr>
+            <tr><td><code>PUT</code></td><td>Mettre à jour une ressource existante</td></tr>
+            <tr><td><code>DELETE</code></td><td>Supprimer une ressource</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-web)">Anatomie d'une URL</div>
+        <div class="example-block">https://www.fsr.ac.ma:443/licence/info.html?id=1&lang=fr#section-2
+└─protocole─┘ └────domaine────┘ └port┘└──────chemin──────┘└──paramètres──┘└─ancre─┘</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Composant</th><th>Exemple</th><th>Description</th></tr>
+            <tr><td>Protocole</td><td><code>https://</code></td><td>Langage de communication utilisé</td></tr>
+            <tr><td>Domaine</td><td><code>www.fsr.ac.ma</code></td><td>Nom du serveur (traduit en IP par DNS)</td></tr>
+            <tr><td>Port</td><td><code>:443</code></td><td>Point d'entrée (optionnel, 80=HTTP, 443=HTTPS)</td></tr>
+            <tr><td>Chemin</td><td><code>/licence/info.html</code></td><td>Emplacement de la ressource sur le serveur</td></tr>
+            <tr><td>Paramètres</td><td><code>?id=1&lang=fr</code></td><td>Données supplémentaires envoyées au serveur</td></tr>
+            <tr><td>Ancre</td><td><code>#section-2</code></td><td>Navigue vers une section précise de la page</td></tr>
+          </table>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section-title" style="--tag-color:var(--c-web)">2. Structure d'un site web</div>
+        <ul>
+          <li>Un site web = des <strong>fichiers organisés</strong> : HTML, CSS, JS, images, etc.</li>
+          <li><strong>3 couches</strong> : HTML (structure/contenu), CSS (présentation/style), JavaScript (comportement/interactivité).</li>
+          <li>Sites <strong>statiques</strong> (contenu fixe, identique pour tous) vs <strong>dynamiques</strong> (contenu généré/personnalisé, souvent via une base de données).</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Technologie</th><th>Rôle</th><th>Exemple</th></tr>
+            <tr><td><strong>HTML</strong></td><td>Définit la structure et le contenu</td><td>Titres, paragraphes, images, liens</td></tr>
+            <tr><td><strong>CSS</strong></td><td>Définit la mise en forme visuelle</td><td>Couleurs, polices, marges, disposition</td></tr>
+            <tr><td><strong>JavaScript</strong></td><td>Ajoute le comportement et l'interactivité</td><td>Boutons cliquables, validations, animations</td></tr>
+          </table>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section-title" style="--tag-color:var(--c-web)">3. Front-end et Back-end</div>
+        <div class="grid-2">
+          <div class="card card-tagged" style="--tag-color:var(--c-css)">
+            <h4 class="mt-0">Front-end (côté client)</h4>
+            <p class="text-sm text-dim">Tout ce que l'utilisateur voit et avec quoi il interagit dans le navigateur : HTML/CSS/JS exécutés localement.</p>
+          </div>
+          <div class="card card-tagged" style="--tag-color:var(--c-purple)">
+            <h4 class="mt-0">Back-end (côté serveur)</h4>
+            <p class="text-sm text-dim">Invisible pour l'utilisateur : traitement des données, base de données (SQL/NoSQL), authentification, logique métier. Langages : PHP, Python, Node...</p>
+          </div>
+        </div>
+        <p class="text-sm">Un développeur <strong>Full-stack</strong> maîtrise les deux côtés.</p>
+
+        <!-- SECTION 4 -->
+        <div class="section-title" style="--tag-color:var(--c-web)">4. Outils de développement Web</div>
+        <p>Le navigateur n'est pas qu'un outil de consultation : c'est un environnement de développement grâce aux <strong>DevTools</strong> (F12 ou clic droit → Inspecter).</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Onglet DevTools</th><th>Informations disponibles</th></tr>
+            <tr><td>Elements / Inspecteur</td><td>Voir et modifier le HTML/CSS en temps réel</td></tr>
+            <tr><td>Console</td><td>Exécuter du JavaScript, voir les erreurs</td></tr>
+            <tr><td>Network / Réseau</td><td>Voir les requêtes HTTP, temps de chargement</td></tr>
+            <tr><td>Sources</td><td>Voir et déboguer les fichiers source du site</td></tr>
+          </table>
+        </div>
+
+        <!-- FORMULE / RESUME -->
+        <div class="section-title" style="--tag-color:var(--c-web)">Résumé express</div>
+        <div class="card card-tagged" style="--tag-color:var(--c-web)">
+          <ul class="text-sm" style="margin:0;">
+            <li>Le Web fonctionne selon un modèle <strong>client/serveur</strong> via HTTP/HTTPS.</li>
+            <li>Une <strong>URL</strong> identifie une ressource unique sur le Web.</li>
+            <li>Le navigateur interprète le code HTML/CSS/JS reçu du serveur.</li>
+            <li><strong>Front-end</strong> = navigateur. <strong>Back-end</strong> = serveur.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <nav class="toc no-print">
+        <div class="toc-title">Sur cette page</div>
+        <a href="#idees-rares">★ Idées rares</a>
+        <a href="#">1. Fonctionnement du Web</a>
+        <a href="#">2. Structure d'un site</a>
+        <a href="#">3. Front-end / Back-end</a>
+        <a href="#">4. Outils de dev</a>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

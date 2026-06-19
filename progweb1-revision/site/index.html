@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programmation Web 1 — Révision</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body data-active="home" data-title="accueil.web">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el">
+    <div id="sidebar-root"></div>
+  </aside>
+
+  <main class="main">
+
+    <section class="hero">
+      <div class="hero-kicker">programmation web 1 · s2 · fsr rabat</div>
+      <h1>Tout le module, <span class="accent-html">HTML</span><span class="accent-css">CSS</span><span class="accent-js">JS</span>, prêt pour l'examen.</h1>
+      <p class="hero-sub">Résumés complets des 4 chapitres, cartes mentales, tableaux comparatifs, corrections détaillées des 5 TD, fiche ultra-condensée et 100 questions de quiz — tout est imprimable et organisé comme un vrai projet de code.</p>
+      <div class="btn-row">
+        <a href="pages/fiche-condensee.html" class="btn btn-primary" style="--tag-color: var(--c-js)">📄 Fiche ultra-condensée</a>
+        <a href="pages/quiz.html" class="btn">🧠 Lancer le quiz (100 Q)</a>
+        <a href="pages/mindmap.html" class="btn">🗺️ Carte mentale</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-item"><div class="stat-num" style="color:var(--c-web)">4</div><div class="stat-label">Chapitres résumés</div></div>
+        <div class="stat-item"><div class="stat-num" style="color:var(--c-html)">5</div><div class="stat-label">TD corrigés</div></div>
+        <div class="stat-item"><div class="stat-num" style="color:var(--c-css)">100</div><div class="stat-label">Questions quiz</div></div>
+        <div class="stat-item"><div class="stat-num" style="color:var(--c-js)">1</div><div class="stat-label">Fiche A4 finale</div></div>
+      </div>
+    </section>
+
+    <div class="section-title">Résumés de chapitre</div>
+    <div class="grid-4">
+      <a href="pages/resume-ch1.html" class="chapter-card" style="--tag-color:var(--c-web)">
+        <div class="chapter-num">CHAPITRE 1</div>
+        <h3>Introduction au Web</h3>
+        <p>Fonctionnement, client/serveur, URL, front/back-end, outils dev.</p>
+      </a>
+      <a href="pages/resume-ch2.html" class="chapter-card" style="--tag-color:var(--c-html)">
+        <div class="chapter-num">CHAPITRE 2</div>
+        <h3>Langage HTML5</h3>
+        <p>Structure, balises sémantiques, listes, liens, formulaires.</p>
+      </a>
+      <a href="pages/resume-ch3.html" class="chapter-card" style="--tag-color:var(--c-css)">
+        <div class="chapter-num">CHAPITRE 3</div>
+        <h3>Langage CSS3</h3>
+        <p>Sélecteurs, box model, positionnement, Flexbox, transitions.</p>
+      </a>
+      <a href="pages/resume-ch4.html" class="chapter-card" style="--tag-color:var(--c-js)">
+        <div class="chapter-num">CHAPITRE 4</div>
+        <h3>JavaScript &amp; DOM</h3>
+        <p>Variables, structures de contrôle, fonctions, DOM, événements.</p>
+      </a>
+    </div>
+
+    <div class="section-title">Corrections de TD</div>
+    <div class="grid-3">
+      <a href="pages/td1.html" class="chapter-card" style="--tag-color:var(--c-web)">
+        <div class="chapter-num">TD1</div>
+        <h3>Fonctionnement du Web</h3>
+        <p>Évolution du Web, modèle client/serveur, protocole HTTP, URL.</p>
+      </a>
+      <a href="pages/td2.html" class="chapter-card" style="--tag-color:var(--c-html)">
+        <div class="chapter-num">TD2</div>
+        <h3>HTML5 — Partie 1</h3>
+        <p>Structure, titres, paragraphes, texte, liens, listes.</p>
+      </a>
+      <a href="pages/td3.html" class="chapter-card" style="--tag-color:var(--c-html)">
+        <div class="chapter-num">TD3</div>
+        <h3>Formulaires HTML5</h3>
+        <p>Champs input, select, textarea, fieldset, arbre DOM.</p>
+      </a>
+      <a href="pages/td4.html" class="chapter-card" style="--tag-color:var(--c-css)">
+        <div class="chapter-num">TD4</div>
+        <h3>Langage CSS3</h3>
+        <p>Intégration, sélecteurs, box model, positionnement, Flexbox.</p>
+      </a>
+      <a href="pages/td5.html" class="chapter-card" style="--tag-color:var(--c-js)">
+        <div class="chapter-num">TD5</div>
+        <h3>JavaScript — DOM &amp; Événements</h3>
+        <p>Sélection, modification, addEventListener.</p>
+      </a>
+      <a href="pages/examens.html" class="chapter-card" style="--tag-color:var(--c-danger)">
+        <div class="chapter-num">EXAMENS</div>
+        <h3>Annales à déposer</h3>
+        <p>Rattrapage 2024, Normale 2024 — en attente des fichiers.</p>
+      </a>
+    </div>
+
+    <div class="section-title">Outils de révision</div>
+    <div class="grid-4">
+      <a href="pages/mindmap.html" class="chapter-card" style="--tag-color:var(--c-purple)">
+        <div class="chapter-num">VISUEL</div>
+        <h3>Carte mentale</h3>
+        <p>Vue globale du module sur une page, imprimable.</p>
+      </a>
+      <a href="pages/tableaux.html" class="chapter-card" style="--tag-color:var(--c-css)">
+        <div class="chapter-num">COMPARER</div>
+        <h3>Tableaux comparatifs</h3>
+        <p>Balises, sélecteurs, positions, méthodes JS côte à côte.</p>
+      </a>
+      <a href="pages/priorites.html" class="chapter-card" style="--tag-color:var(--c-html)">
+        <div class="chapter-num">STRATÉGIE</div>
+        <h3>Priorités d'examen</h3>
+        <p>Quoi réviser en premier, par pourcentage de poids estimé.</p>
+      </a>
+      <a href="pages/quiz.html" class="chapter-card" style="--tag-color:var(--c-js)">
+        <div class="chapter-num">TEST</div>
+        <h3>Quiz — 100 questions</h3>
+        <p>QCM corrigés et expliqués, filtrables par chapitre.</p>
+      </a>
+    </div>
+
+    <div class="section-title">Imprimer</div>
+    <div class="card">
+      <p class="text-sm text-dim">Chaque page de résumé, le quiz, la fiche condensée et les corrections de TD sont imprimables directement (Ctrl/Cmd + P) — la mise en page s'adapte automatiquement au format A4 en noir sur blanc pour économiser l'encre.</p>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/layout.js"></script>
+</body>
+</html>

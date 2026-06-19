@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 2 — Langage HTML5</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-active="r2" data-title="ch2-html5" style="--tag-color: var(--c-html)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="layout-with-toc">
+      <div>
+        <div class="page-header" style="--tag-color: var(--c-html)">
+          <span class="eyebrow">Chapitre 2 / 4</span>
+          <h1>Langage HTML5</h1>
+          <p class="page-subtitle">Pourquoi ce chapitre compte : HTML est le squelette de toute page web. Sans une structure sémantique correcte, le CSS n'a rien à styliser et le JS n'a rien à manipuler.</p>
+        </div>
+
+        <div class="btn-row no-print">
+          <button class="btn btn-primary" style="--tag-color:var(--c-html)" onclick="window.print()">🖨️ Imprimer ce résumé</button>
+        </div>
+
+        <div class="section-title" id="idees-rares" style="--tag-color:var(--c-html)">★ Idées que la majorité des étudiants ignorent</div>
+
+        <div class="callout callout-star">
+          <div class="callout-icon">★</div>
+          <div>
+            <div class="callout-title">strong/em ≠ b/i sémantiquement</div>
+            <div class="callout-body"><code>&lt;strong&gt;</code> et <code>&lt;em&gt;</code> ont un SENS (importance, emphase) compris par les lecteurs d'écran et le SEO. <code>&lt;b&gt;</code> et <code>&lt;i&gt;</code> ne sont que du style visuel sans signification. Visuellement identiques, sémantiquement très différents — piège d'examen classique.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-star">
+          <div class="callout-icon">★</div>
+          <div>
+            <div class="callout-title">On peut cumuler plusieurs classes sur un élément</div>
+            <div class="callout-body"><code>class="important encadre"</code> applique simultanément les styles des DEUX classes. Beaucoup d'étudiants dupliquent du CSS au lieu de combiner des classes existantes.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-icon">⚠</div>
+          <div>
+            <div class="callout-title">&lt;input type="submit"&gt; vs &lt;button type="submit"&gt;</div>
+            <div class="callout-body"><code>&lt;button&gt;</code> peut contenir du HTML enrichi (icône + texte). <code>&lt;input&gt;</code> est un élément vide qui n'affiche qu'une chaîne via <code>value</code>. Les deux soumettent le formulaire, mais ne sont pas interchangeables pour le contenu.</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-html)">1. Structure d'un document HTML5</div>
+        <div class="editor-card">
+          <div class="editor-titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="filename">squelette.html</span></div>
+          <div class="editor-body">
+<pre class="code-block"><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang=</span><span class="str">"fr"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset=</span><span class="str">"utf-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Mon titre<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="com">&lt;!-- contenu visible --&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Élément</th><th>Rôle</th></tr>
+            <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Déclaration obligatoire en 1ère ligne — indique HTML5 au navigateur</td></tr>
+            <tr><td><code>&lt;html&gt;</code></td><td>Élément racine, englobe tout le document</td></tr>
+            <tr><td><code>&lt;head&gt;</code></td><td>Métadonnées invisibles (titre, encodage, liens CSS)</td></tr>
+            <tr><td><code>&lt;meta charset="utf-8"&gt;</code></td><td>Encodage des caractères — permet d'afficher les accents</td></tr>
+            <tr><td><code>&lt;title&gt;</code></td><td>Titre affiché dans l'onglet du navigateur</td></tr>
+            <tr><td><code>&lt;body&gt;</code></td><td>Tout le contenu visible : textes, images, liens, boutons</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-html)">2. Balises sémantiques de base</div>
+        <div class="grid-2">
+          <div class="def-block" style="--tag-color:var(--c-html)">
+            <div class="def-term">Titres &amp; paragraphes</div>
+            <div class="def-text"><code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code> (importance décroissante), <code>&lt;p&gt;</code> pour un paragraphe, <code>&lt;br&gt;</code> pour un saut de ligne SANS nouveau paragraphe, <code>&lt;hr&gt;</code> pour une séparation.</div>
+          </div>
+          <div class="def-block" style="--tag-color:var(--c-html)">
+            <div class="def-term">Mise en forme du texte</div>
+            <div class="def-text"><code>&lt;strong&gt;</code> (important), <code>&lt;em&gt;</code> (emphase), <code>&lt;mark&gt;</code> (surligné), <code>&lt;code&gt;</code> (code), <code>&lt;sub&gt;</code>/<code>&lt;sup&gt;</code> (indice/exposant), <code>&lt;del&gt;</code>/<code>&lt;ins&gt;</code> (supprimé/inséré).</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Balise</th><th>Définition courte</th><th>Exemple</th></tr>
+            <tr><td><code>&lt;strong&gt;</code></td><td>Importance sémantique forte</td><td>Texte en gras + signification</td></tr>
+            <tr><td><code>&lt;b&gt;</code></td><td>Gras purement visuel</td><td>Pas de sens particulier</td></tr>
+            <tr><td><code>&lt;em&gt;</code></td><td>Emphase sémantique (intonation)</td><td>Italique + signification</td></tr>
+            <tr><td><code>&lt;i&gt;</code></td><td>Italique purement visuel</td><td>Pas de sens particulier</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-html)">2.3 Liens hypertextes</div>
+        <pre class="code-block"><span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"https://www.google.com"</span> <span class="attr">target=</span><span class="str">"_blank"</span><span class="tag">&gt;</span>Google<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"#section-formulaire"</span><span class="tag">&gt;</span>Ancre interne<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"mailto:prof@universite.ma"</span><span class="tag">&gt;</span>Email<span class="tag">&lt;/a&gt;</span></pre>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Valeur target</th><th>Effet</th></tr>
+            <tr><td><code>_self</code></td><td>Même onglet (comportement par défaut)</td></tr>
+            <tr><td><code>_blank</code></td><td>Nouvel onglet/fenêtre</td></tr>
+            <tr><td><code>_parent</code></td><td>Frame parent</td></tr>
+            <tr><td><code>_top</code></td><td>Toute la fenêtre (sort de toutes les frames)</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-html)">2.4 Listes</div>
+        <div class="grid-3">
+          <div class="def-block"><div class="def-term">&lt;ul&gt;</div><div class="def-text">Liste non ordonnée (à puces)</div></div>
+          <div class="def-block"><div class="def-term">&lt;ol&gt;</div><div class="def-text">Liste ordonnée (numérotée). Attribut <code>type</code> : "A","a","i" change le format.</div></div>
+          <div class="def-block"><div class="def-term">&lt;dl&gt;</div><div class="def-text">Liste de définitions : <code>&lt;dt&gt;</code> (terme) + <code>&lt;dd&gt;</code> (définition)</div></div>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-html)">3. Formulaires HTML</div>
+        <p><code>&lt;form action="#" method="post"&gt;</code> délimite un formulaire. <strong>GET</strong> affiche les données dans l'URL, <strong>POST</strong> les cache dans le corps de la requête.</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>type d'input</th><th>Utilisation</th></tr>
+            <tr><td><code>text</code></td><td>Texte libre sur une ligne</td></tr>
+            <tr><td><code>email</code></td><td>Adresse email (validation automatique)</td></tr>
+            <tr><td><code>password</code></td><td>Mot de passe masqué</td></tr>
+            <tr><td><code>number</code></td><td>Nombre entier ou décimal</td></tr>
+            <tr><td><code>date</code></td><td>Sélecteur de date</td></tr>
+            <tr><td><code>tel</code> / <code>url</code></td><td>Téléphone / adresse web</td></tr>
+            <tr><td><code>checkbox</code></td><td>Case à cocher — sélection MULTIPLE possible</td></tr>
+            <tr><td><code>radio</code></td><td>Choix unique — exige le même <code>name</code> par groupe</td></tr>
+            <tr><td><code>file</code></td><td>Téléversement de fichier (attribut <code>accept</code> filtre le type)</td></tr>
+            <tr><td><code>hidden</code></td><td>Donnée invisible transmise au serveur</td></tr>
+            <tr><td><code>submit</code> / <code>reset</code></td><td>Bouton d'envoi / réinitialisation</td></tr>
+            <tr><td><code>range</code></td><td>Curseur de valeur (bornes <code>min</code>/<code>max</code>)</td></tr>
+          </table>
+        </div>
+
+        <pre class="code-block"><span class="com">&lt;!-- Groupe de boutons radio : même name, value différente --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">id=</span><span class="str">"homme"</span> <span class="attr">name=</span><span class="str">"sexe"</span> <span class="attr">value=</span><span class="str">"M"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"homme"</span><span class="tag">&gt;</span>Homme<span class="tag">&lt;/label&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">id=</span><span class="str">"femme"</span> <span class="attr">name=</span><span class="str">"sexe"</span> <span class="attr">value=</span><span class="str">"F"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">for=</span><span class="str">"femme"</span><span class="tag">&gt;</span>Femme<span class="tag">&lt;/label&gt;</span></pre>
+
+        <div class="def-block">
+          <div class="def-term">&lt;fieldset&gt; + &lt;legend&gt;</div>
+          <div class="def-text">Regroupe visuellement et sémantiquement des champs liés ; <code>&lt;legend&gt;</code> donne un titre au groupe (doit être le premier enfant).</div>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-html)">Résumé express</div>
+        <div class="card card-tagged" style="--tag-color:var(--c-html)">
+          <ul class="text-sm" style="margin:0;">
+            <li>Un fichier HTML commence toujours par <code>&lt;!DOCTYPE html&gt;</code>.</li>
+            <li><code>&lt;head&gt;</code> = métadonnées invisibles, <code>&lt;body&gt;</code> = contenu visible.</li>
+            <li>Préférer les balises sémantiques (<code>strong</code>, <code>em</code>) aux balises purement visuelles (<code>b</code>, <code>i</code>).</li>
+            <li><code>&lt;form&gt;</code> + attribut <code>type</code> de <code>&lt;input&gt;</code> structurent toute saisie utilisateur.</li>
+          </ul>
+        </div>
+
+      </div>
+      <nav class="toc no-print">
+        <div class="toc-title">Sur cette page</div>
+        <a href="#idees-rares">★ Idées rares</a>
+        <a href="#">1. Structure document</a>
+        <a href="#">2. Balises sémantiques</a>
+        <a href="#">3. Formulaires</a>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

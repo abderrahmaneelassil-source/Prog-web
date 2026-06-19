@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correction TD5 — JavaScript : DOM &amp; Événements</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+  .lesson-box { background: var(--bg-surface); border: 1px dashed var(--line); border-radius: var(--radius-sm); padding: 12px 14px; margin: 10px 0; font-size: 13px; }
+  .lesson-box b { color: var(--c-js); }
+  .answer-box { background: var(--bg-surface); border-left: 3px solid var(--c-success); border-radius: var(--radius-sm); padding: 12px 14px; margin: 8px 0 4px; }
+  .q-num { font-family: var(--f-mono); font-weight:700; color: var(--c-js); }
+</style>
+</head>
+<body data-active="td5" data-title="td5-javascript-dom" style="--tag-color: var(--c-js)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-js)">
+      <span class="eyebrow">Correction de TD</span>
+      <h1>TD5 — JavaScript : DOM &amp; Événements</h1>
+      <p class="page-subtitle">Correction complète : sélection d'éléments, modification du contenu/attributs/style, gestion d'événements.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-js)" onclick="window.print()">🖨️ Imprimer la correction</button>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-js)">Exercice 1 — Sélection d'éléments du DOM</div>
+    <p class="text-sm text-dim">Page HTML de référence : un <code>&lt;h1 id="titre"&gt;</code>, deux <code>&lt;p class="paragraphe"&gt;</code>, trois <code>&lt;li class="item"&gt;</code>, un <code>&lt;button id="btnValider"&gt;</code>.</p>
+
+    <p><span class="q-num">Q1.</span> Sélectionner &lt;h1&gt; par son id</p>
+    <pre class="code-block"><span class="kw">const</span> titre = document.getElementById(<span class="str">"titre"</span>);
+<span class="com">// ou : document.querySelector("#titre");</span></pre>
+
+    <p><span class="q-num">Q2.</span> Sélectionner le premier paragraphe avec querySelector</p>
+    <pre class="code-block"><span class="kw">const</span> premierParagraphe = document.querySelector(<span class="str">".paragraphe"</span>);</pre>
+
+    <p><span class="q-num">Q3.</span> Sélectionner tous les &lt;li&gt; avec querySelectorAll</p>
+    <pre class="code-block"><span class="kw">const</span> items = document.querySelectorAll(<span class="str">".item"</span>);
+console.log(items.length); <span class="com">// 3 éléments</span></pre>
+
+    <p><span class="q-num">Q4.</span> Différence querySelector / querySelectorAll</p>
+    <div class="answer-box"><code>querySelector()</code> retourne UN SEUL élément : le premier qui correspond au sélecteur (ou <code>null</code> si aucun). <code>querySelectorAll()</code> retourne TOUS les éléments correspondants, sous forme de <code>NodeList</code> — même s'il n'y en a qu'un, ou zéro (liste vide, pas <code>null</code>).</div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ b) document.getElementById("titre")</td></tr>
+        <tr><td>QCM2</td><td>✅ b) Le premier élément ayant la classe paragraphe</td></tr>
+        <tr><td>QCM3</td><td>✅ c) Une NodeList de tous les éléments ayant la classe item</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-js)">Exercice 2 — Modification du contenu, des attributs et du style</div>
+
+    <p><span class="q-num">Q1.</span> Remplacer le texte du &lt;h2 id="message"&gt;</p>
+    <pre class="code-block"><span class="kw">const</span> message = document.getElementById(<span class="str">"message"</span>);
+message.textContent = <span class="str">"Page chargée avec succès !"</span>;</pre>
+
+    <p><span class="q-num">Q2.</span> Remplacer le contenu de &lt;p id="description"&gt; avec innerHTML</p>
+    <pre class="code-block"><span class="kw">const</span> description = document.getElementById(<span class="str">"description"</span>);
+description.innerHTML = <span class="str">"&lt;strong&gt;Contenu mis à jour&lt;/strong&gt; avec &lt;em&gt;innerHTML&lt;/em&gt;."</span>;</pre>
+
+    <p><span class="q-num">Q3.</span> Modifier et vérifier l'attribut src de l'image</p>
+    <pre class="code-block"><span class="kw">const</span> logo = document.getElementById(<span class="str">"logo"</span>);
+logo.setAttribute(<span class="str">"src"</span>, <span class="str">"logo-nouveau.png"</span>);
+console.log(logo.getAttribute(<span class="str">"src"</span>)); <span class="com">// "logo-nouveau.png"</span></pre>
+
+    <p><span class="q-num">Q4.</span> Ajouter/supprimer des classes sur le bouton</p>
+    <pre class="code-block"><span class="kw">const</span> bouton = document.getElementById(<span class="str">"btn"</span>);
+bouton.classList.add(<span class="str">"surligné"</span>);
+bouton.classList.remove(<span class="str">"rouge"</span>);</pre>
+
+    <p><span class="q-num">Q5.</span> Différence textContent / innerHTML</p>
+    <div class="answer-box"><code>textContent</code> insère ou lit du texte BRUT — toute balise insérée s'affiche telle quelle (non interprétée). <code>innerHTML</code> interprète le HTML inséré et le rend visuellement (gras, italique, etc. s'appliquent réellement).</div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>QCM</th><th>Réponse</th></tr>
+        <tr><td>QCM1</td><td>✅ d) B et C sont toutes les deux correctes dans ce contexte</td></tr>
+        <tr><td>QCM2</td><td>✅ d) A et B sont toutes les deux correctes</td></tr>
+        <tr><td>QCM3</td><td>✅ b) Bonjour (texte en gras)</td></tr>
+      </table>
+    </div>
+    <div class="lesson-box"><b>Piège QCM3 :</b> innerHTML interprète les balises — "Bonjour" s'affiche réellement en gras, les balises &lt;b&gt;&lt;/b&gt; ne sont PAS visibles à l'écran.</div>
+
+    <div class="section-title" style="--tag-color:var(--c-js)">Exercice 3 — Gestion des événements avec addEventListener()</div>
+    <p class="text-sm text-dim">Formulaire d'inscription avec champs <code>#nom</code>, <code>#email</code> et bouton <code>#btn</code>, script lié via <code>&lt;script src="script.js"&gt;</code>.</p>
+
+    <div class="editor-card">
+      <div class="editor-titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="filename">script.js</span></div>
+      <div class="editor-body">
+<pre class="code-block"><span class="com">// Q1 : sélectionner le bouton</span>
+<span class="kw">const</span> bouton = document.getElementById(<span class="str">"btn"</span>);
+
+<span class="com">// Q2 : écouteur d'événement sur le clic</span>
+bouton.addEventListener(<span class="str">"click"</span>, <span class="kw">function</span> () {
+
+  <span class="com">// Q3 : récupérer les valeurs saisies</span>
+  <span class="kw">const</span> nom = document.getElementById(<span class="str">"nom"</span>).value;
+  <span class="kw">const</span> email = document.getElementById(<span class="str">"email"</span>).value;
+
+  <span class="com">// Q4 : afficher dans la console</span>
+  console.log(<span class="str">"Nom :"</span>, nom);
+  console.log(<span class="str">"Email :"</span>, email);
+});</pre>
+      </div>
+    </div>
+    <div class="lesson-box"><b>Bonne pratique appliquée :</b> le <code>&lt;script src="script.js"&gt;</code> est placé juste avant <code>&lt;/body&gt;</code> dans le HTML fourni — c'est pourquoi <code>getElementById</code> trouve bien les éléments : le DOM est déjà chargé à ce moment.</div>
+
+    <div class="section-title" style="--tag-color:var(--c-js)">📋 Leçons extraites de ce TD</div>
+    <div class="card card-tagged" style="--tag-color:var(--c-js)">
+      <ul class="text-sm" style="margin:0;">
+        <li>querySelector retourne UN élément, querySelectorAll en retourne PLUSIEURS (NodeList) — vérifier systématiquement laquelle est demandée en examen.</li>
+        <li>textContent/innerHTML : toujours se demander si le contenu inséré doit être interprété comme HTML ou affiché tel quel.</li>
+        <li>addEventListener("input", ...) réagit à CHAQUE frappe clavier, addEventListener("click", ...) seulement au clic — bien choisir l'événement selon le besoin.</li>
+        <li><strong>Classification :</strong> ce TD est généralement le plus difficile du module (DOM + événements combinés) — si erreurs sur Ex.3, refaire un exercice similaire dans 2 jours après relecture du Ch.4.</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

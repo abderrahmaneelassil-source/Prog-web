@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche ultra-condensée — A4</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+  .sheet {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .sheet-col h3 {
+    font-size: 12.5px;
+    margin: 0 0 6px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--col, var(--c-web));
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  .sheet-block { margin-bottom: 10px; }
+  .sheet-block b { display:block; font-size: 11px; color: var(--ink); margin-bottom:2px; }
+  .sheet-block span, .sheet-block li { color: var(--ink-dim); font-size: 11px; }
+  .sheet code { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink); background: rgba(255,255,255,.05); padding: 0 3px; border-radius: 3px; }
+  .sheet ul { margin: 2px 0; padding-left: 14px; }
+  .trap-line { color: var(--c-danger) !important; font-weight: 600; }
+  @media print {
+    .sheet { font-size: 10px; }
+    .sheet-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .sheet-block b, .sheet-col h3 { color:#111 !important; }
+    .sheet-block span, .sheet-block li { color:#333 !important; }
+    .sheet code { background:#eee !important; color:#111 !important; }
+  }
+  @media (max-width: 1100px) {
+    .sheet-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .sheet-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-active="fc" data-title="fiche-A4-finale" style="--tag-color: var(--c-js)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-js)">
+      <span class="eyebrow">Dernier rappel</span>
+      <h1>Fiche ultra-condensée</h1>
+      <p class="page-subtitle">Tout le module sur une seule feuille A4. Mots-clés déclencheurs, formules, et pièges uniquement. À lire 10 minutes avant l'examen.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-js)" onclick="window.print()">🖨️ Imprimer la fiche A4</button>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-grid">
+
+        <!-- COL 1 : WEB -->
+        <div class="sheet-col" style="--col:var(--c-web)">
+          <h3 style="color:var(--c-web)">Ch.1 — Web</h3>
+          <div class="sheet-block">
+            <b>Internet ≠ Web</b>
+            <span>Internet = infrastructure. Web = service au-dessus.</span>
+          </div>
+          <div class="sheet-block">
+            <b>5 étapes requête</b>
+            <span>URL → DNS → Requête HTTP → Réponse HTTP → Rendu</span>
+          </div>
+          <div class="sheet-block">
+            <b>Ports</b>
+            <span class="trap-line">HTTP=80 · HTTPS=443</span>
+          </div>
+          <div class="sheet-block">
+            <b>Méthodes HTTP</b>
+            <ul><li>GET = lire</li><li>POST = envoyer</li><li>PUT = modifier</li><li>DELETE = supprimer</li></ul>
+          </div>
+          <div class="sheet-block">
+            <b>Codes HTTP</b>
+            <span>200 OK · 301 redirect · 404 introuvable · 500 erreur serveur</span>
+          </div>
+          <div class="sheet-block">
+            <b>URL anatomie</b>
+            <span><code>protocole://domaine:port/chemin?param#ancre</code></span>
+          </div>
+          <div class="sheet-block">
+            <b>Front vs Back</b>
+            <span>Front = navigateur (HTML/CSS/JS). Back = serveur (PHP/Python/BDD).</span>
+          </div>
+          <div class="sheet-block">
+            <b>DevTools</b>
+            <span>F12 · Elements (DOM live) · Console (JS) · Network (requêtes)</span>
+          </div>
+        </div>
+
+        <!-- COL 2 : HTML5 -->
+        <div class="sheet-col" style="--col:var(--c-html)">
+          <h3 style="color:var(--c-html)">Ch.2 — HTML5</h3>
+          <div class="sheet-block">
+            <b>Squelette obligatoire</b>
+            <span><code>&lt;!DOCTYPE html&gt;</code> → <code>&lt;html&gt;</code> → <code>&lt;head&gt;</code>+<code>&lt;body&gt;</code></span>
+          </div>
+          <div class="sheet-block">
+            <b>head vs body</b>
+            <span>head = invisible (meta, title). body = visible.</span>
+          </div>
+          <div class="sheet-block">
+            <b class="trap-line">strong/em ≠ b/i</b>
+            <span>strong/em = sémantique. b/i = visuel seul.</span>
+          </div>
+          <div class="sheet-block">
+            <b>br vs p</b>
+            <span>br = saut de ligne seul. p = nouveau paragraphe (bloc).</span>
+          </div>
+          <div class="sheet-block">
+            <b>Listes</b>
+            <span>ul = puces · ol = numéros (type=A/a/i) · dl+dt+dd = définitions</span>
+          </div>
+          <div class="sheet-block">
+            <b>Lien</b>
+            <span><code>&lt;a href="" target="_blank"&gt;</code> — # = ancre interne</span>
+          </div>
+          <div class="sheet-block">
+            <b>Form</b>
+            <span><code>method="get"</code> (URL) vs <code>"post"</code> (corps, caché)</span>
+          </div>
+          <div class="sheet-block">
+            <b class="trap-line">radio vs checkbox</b>
+            <span>radio = 1 choix (même name). checkbox = multi-choix.</span>
+          </div>
+          <div class="sheet-block">
+            <b>fieldset+legend</b>
+            <span>Regroupe des champs avec un titre intégré</span>
+          </div>
+        </div>
+
+        <!-- COL 3 : CSS3 -->
+        <div class="sheet-col" style="--col:var(--c-css)">
+          <h3 style="color:var(--c-css)">Ch.3 — CSS3</h3>
+          <div class="sheet-block">
+            <b>3 méthodes</b>
+            <span>inline (style=) &gt; interne (style) &gt; externe (link) en priorité</span>
+          </div>
+          <div class="sheet-block">
+            <b>Sélecteurs</b>
+            <span>.classe (multi, réutilisable) · #id (unique) · element</span>
+          </div>
+          <div class="sheet-block">
+            <b class="trap-line">Box Model — PIÈGE</b>
+            <span>Largeur totale = width + padding(g+d) + border(g+d)</span>
+          </div>
+          <div class="sheet-block">
+            <b>Ordre box model</b>
+            <span>Content → Padding → Border → Margin</span>
+          </div>
+          <div class="sheet-block">
+            <b>Centrer un bloc</b>
+            <span><code>margin: 0 auto;</code></span>
+          </div>
+          <div class="sheet-block">
+            <b>Unités police</b>
+            <span>px=fixe · em=relatif parent (s'accumule) · rem=relatif racine (stable)</span>
+          </div>
+          <div class="sheet-block">
+            <b>Positions</b>
+            <span>relative=décale sans retirer · absolute=ancêtre positionné · fixed=viewport · sticky=hybride</span>
+          </div>
+          <div class="sheet-block">
+            <b class="trap-line">justify-content ≠ align-items</b>
+            <span>justify = axe principal. align = axe secondaire.</span>
+          </div>
+          <div class="sheet-block">
+            <b>Flex utiles</b>
+            <span><code>display:flex · flex-wrap:wrap · flex:1</code></span>
+          </div>
+          <div class="sheet-block">
+            <b>Transition</b>
+            <span><code>transition: prop durée fonction;</code> · :hover déclenche</span>
+          </div>
+        </div>
+
+        <!-- COL 4 : JS -->
+        <div class="sheet-col" style="--col:var(--c-js)">
+          <h3 style="color:var(--c-js)">Ch.4 — JavaScript</h3>
+          <div class="sheet-block">
+            <b>var/let/const</b>
+            <span>var=fonction(évite) · let=bloc · const=bloc, non réassignable</span>
+          </div>
+          <div class="sheet-block">
+            <b class="trap-line">const piège</b>
+            <span>const interdit la réassignation, PAS la modif du contenu (array/objet)</span>
+          </div>
+          <div class="sheet-block">
+            <b class="trap-line">== vs ===</b>
+            <span>== convertit les types. === compare type+valeur (à préférer)</span>
+          </div>
+          <div class="sheet-block">
+            <b>Opérateurs</b>
+            <span>% = modulo (reste) · ** = puissance · `${}` = template literal</span>
+          </div>
+          <div class="sheet-block">
+            <b>break vs continue</b>
+            <span>break = stoppe la boucle. continue = saute l'itération.</span>
+          </div>
+          <div class="sheet-block">
+            <b>Fonction</b>
+            <span>1) Définir (nom, params, return) 2) Appeler (nom + arguments)</span>
+          </div>
+          <div class="sheet-block">
+            <b>Sélection DOM</b>
+            <span>getElementById (1, sans #) · querySelector (1er) · querySelectorAll (tous)</span>
+          </div>
+          <div class="sheet-block">
+            <b class="trap-line">textContent ≠ innerHTML</b>
+            <span>textContent = texte brut. innerHTML = interprète le HTML.</span>
+          </div>
+          <div class="sheet-block">
+            <b>Attributs / classes</b>
+            <span>setAttribute/getAttribute · classList.add/remove/toggle</span>
+          </div>
+          <div class="sheet-block">
+            <b>Événements</b>
+            <span><code>el.addEventListener("click", fn)</code> — multi-listeners OK</span>
+          </div>
+          <div class="sheet-block">
+            <b class="trap-line">Placement &lt;script&gt;</b>
+            <span>Juste avant &lt;/body&gt; — sinon DOM pas encore chargé</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section-title no-print" style="--tag-color:var(--c-js)">Astuce d'impression</div>
+    <p class="text-sm text-dim no-print">Imprime cette page (Ctrl/Cmd+P) en orientation <strong>Paysage</strong> pour que les 4 colonnes tiennent confortablement sur une seule feuille A4.</p>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

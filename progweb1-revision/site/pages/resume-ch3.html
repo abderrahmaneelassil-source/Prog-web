@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 3 — Langage CSS3</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-active="r3" data-title="ch3-css3" style="--tag-color: var(--c-css)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="layout-with-toc">
+      <div>
+        <div class="page-header" style="--tag-color: var(--c-css)">
+          <span class="eyebrow">Chapitre 3 / 4</span>
+          <h1>Langage CSS3</h1>
+          <p class="page-subtitle">Pourquoi ce chapitre compte : c'est ici que les pièges de calcul (box model) et de logique d'affichage (Flexbox) font perdre le plus de points en examen — la mécanique compte plus que le vocabulaire.</p>
+        </div>
+
+        <div class="btn-row no-print">
+          <button class="btn btn-primary" style="--tag-color:var(--c-css)" onclick="window.print()">🖨️ Imprimer ce résumé</button>
+        </div>
+
+        <div class="section-title" id="idees-rares" style="--tag-color:var(--c-css)">★ Idées que la majorité des étudiants ignorent</div>
+
+        <div class="callout callout-trap">
+          <div class="callout-icon">⚠</div>
+          <div>
+            <div class="callout-title">Le calcul de largeur totale (box model)</div>
+            <div class="callout-body">Avec <code>box-sizing</code> par défaut (content-box), la largeur AFFICHÉE = <code>width + padding(g+d) + border(g+d)</code>. Un élément <code>width:200px; padding:10px; border:5px solid</code> occupe en réalité <strong>230px</strong>, pas 200px. C'est le piège n°1 de ce chapitre en examen.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-star">
+          <div class="callout-icon">★</div>
+          <div>
+            <div class="callout-title">em s'accumule, rem non</div>
+            <div class="callout-body"><code>em</code> est relatif au PARENT DIRECT — dans des éléments imbriqués, les tailles s'accumulent et peuvent devenir disproportionnées. <code>rem</code> est toujours relatif à la racine <code>&lt;html&gt;</code>, donc cohérent partout. Recommandé en pratique professionnelle, rarement expliqué clairement.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-star">
+          <div class="callout-icon">★</div>
+          <div>
+            <div class="callout-title">justify-content ≠ align-items</div>
+            <div class="callout-body"><code>justify-content</code> agit sur l'axe PRINCIPAL du flex container. <code>align-items</code> agit sur l'axe SECONDAIRE (perpendiculaire). Si <code>flex-direction: row</code>, justify-content = horizontal, align-items = vertical. Confusion très fréquente.</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-css)">1. Syntaxe et intégration du CSS</div>
+        <div class="example-block">sélecteur {
+  propriété: valeur;
+  propriété: valeur;
+}</div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Méthode</th><th>Syntaxe</th><th>Priorité</th></tr>
+            <tr><td>Inline</td><td><code>&lt;p style="color:red;"&gt;</code></td><td>★★★ La plus forte</td></tr>
+            <tr><td>Interne</td><td><code>&lt;style&gt;</code> dans <code>&lt;head&gt;</code></td><td>★★ Moyenne</td></tr>
+            <tr><td>Externe</td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td><td>★★ Recommandée en pratique</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-css)">2. Sélecteurs, classes, identifiants</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Sélecteur</th><th>Cible</th><th>Particularité</th></tr>
+            <tr><td><code>.classe</code></td><td>Tous les éléments avec cette classe</td><td>Réutilisable, cumulable (<code>class="a b"</code>)</td></tr>
+            <tr><td><code>#id</code></td><td>UN seul élément précis</td><td>Doit être unique sur la page</td></tr>
+            <tr><td><code>element</code></td><td>Toutes les balises de ce type</td><td>Faible spécificité</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-css)">3. Box Model &amp; propriétés courantes</div>
+        <div class="grid-2">
+          <div class="mindmap-wrap" style="text-align:center;">
+            <div style="background:#ff8a4c33;border:2px solid #ff8a4c;padding:18px;display:inline-block;">
+              MARGIN
+              <div style="background:#5fb3f933;border:2px solid #5fb3f9;padding:14px;margin-top:8px;">
+                BORDER
+                <div style="background:#7ee3b533;border:2px solid #7ee3b5;padding:10px;margin-top:8px;">
+                  PADDING
+                  <div style="background:#1c2530;border:1px solid #555;padding:16px;margin-top:8px;font-weight:700;">CONTENT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="def-block">
+            <div class="def-term">Ordre (centre → extérieur)</div>
+            <div class="def-text">Content → Padding (espace interne) → Border (bordure) → Margin (espace externe, entre éléments).</div>
+            <div class="def-term" style="margin-top:10px;">Centrer un bloc</div>
+            <div class="def-text"><code>margin: 0 auto;</code> sur un élément à largeur fixe.</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Propriété</th><th>Rôle</th><th>Exemple</th></tr>
+            <tr><td><code>border-radius</code></td><td>Arrondit les coins. 50% sur un carré = cercle</td><td><code>border-radius: 8px;</code></td></tr>
+            <tr><td><code>font-size</code></td><td>Taille de police — unités px / em / rem</td><td><code>font-size: 1.2rem;</code></td></tr>
+            <tr><td><code>font-weight</code></td><td>Graisse du texte</td><td><code>font-weight: bold;</code></td></tr>
+            <tr><td><code>text-align</code></td><td>Alignement horizontal du texte</td><td><code>text-align: center;</code></td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-css)">4. Positionnement CSS</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Valeur</th><th>Comportement</th></tr>
+            <tr><td><code>static</code></td><td>Position par défaut, dans le flux normal</td></tr>
+            <tr><td><code>relative</code></td><td>Décalé PAR RAPPORT à sa position naturelle, sans retirer l'espace qu'il occupait</td></tr>
+            <tr><td><code>absolute</code></td><td>Positionné par rapport à l'ancêtre positionné le plus proche (sinon <code>&lt;html&gt;</code>)</td></tr>
+            <tr><td><code>fixed</code></td><td>Collé à la fenêtre du navigateur, ignore le scroll</td></tr>
+            <tr><td><code>sticky</code></td><td>Hybride : relative jusqu'à un seuil de scroll, puis fixed</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-css)">5. Mise en page avec Flexbox</div>
+        <pre class="code-block"><span class="prop">.conteneur</span> {
+  <span class="prop">display</span>: flex;
+  <span class="prop">flex-direction</span>: row;        <span class="com">/* axe principal horizontal */</span>
+  <span class="prop">justify-content</span>: space-between; <span class="com">/* axe PRINCIPAL */</span>
+  <span class="prop">align-items</span>: center;       <span class="com">/* axe SECONDAIRE */</span>
+  <span class="prop">flex-wrap</span>: wrap;            <span class="com">/* retour à la ligne si besoin */</span>
+}</pre>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Propriété (parent)</th><th>Effet</th></tr>
+            <tr><td><code>justify-content</code></td><td>Distribution sur l'axe principal : flex-start, center, space-between, space-around</td></tr>
+            <tr><td><code>align-items</code></td><td>Alignement sur l'axe secondaire</td></tr>
+            <tr><td><code>flex-wrap</code></td><td>nowrap (défaut) / wrap / wrap-reverse</td></tr>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Propriété (enfant)</th><th>Effet</th></tr>
+            <tr><td><code>flex: 1</code></td><td>L'item s'étire pour occuper l'espace disponible</td></tr>
+            <tr><td><code>order</code></td><td>Change l'ordre d'affichage sans toucher au HTML</td></tr>
+            <tr><td><code>align-self</code></td><td>Surcharge align-items pour cet item seul</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-css)">6. Transitions et effets de survol</div>
+        <pre class="code-block"><span class="prop">.bouton</span> {
+  <span class="prop">background-color</span>: steelblue;
+  <span class="prop">transition</span>: background-color <span class="kw">0.4s</span> ease;
+}
+<span class="prop">.bouton:hover</span> {
+  <span class="prop">background-color</span>: darkblue;
+  <span class="prop">transform</span>: scale(<span class="kw">1.1</span>) translateY(<span class="kw">-5px</span>);
+}</pre>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tr><th>Notion</th><th>Description</th></tr>
+            <tr><td><code>:hover</code></td><td>Pseudo-classe activée au survol souris</td></tr>
+            <tr><td><code>transition: propriété durée fonction;</code></td><td>Anime un changement de valeur progressivement</td></tr>
+            <tr><td><code>linear</code></td><td>Vitesse constante</td></tr>
+            <tr><td><code>ease / ease-in / ease-out</code></td><td>Accélération/décélération progressive</td></tr>
+            <tr><td><code>transform: scale() / rotate() / translate()</code></td><td>Zoom / rotation / déplacement sans affecter le flux</td></tr>
+          </table>
+        </div>
+
+        <div class="section-title" style="--tag-color:var(--c-css)">Résumé express</div>
+        <div class="card card-tagged" style="--tag-color:var(--c-css)">
+          <ul class="text-sm" style="margin:0;">
+            <li>Le CSS externe (<code>&lt;link&gt;</code>) est la bonne pratique pour un projet multi-pages.</li>
+            <li>Box model : toujours additionner padding ET border à width pour la taille réelle.</li>
+            <li>Flexbox : <code>justify-content</code> = axe principal, <code>align-items</code> = axe secondaire.</li>
+            <li><code>:hover</code> + <code>transition</code> = base de toute interaction visuelle simple.</li>
+          </ul>
+        </div>
+
+      </div>
+      <nav class="toc no-print">
+        <div class="toc-title">Sur cette page</div>
+        <a href="#idees-rares">★ Idées rares</a>
+        <a href="#">1. Syntaxe / intégration</a>
+        <a href="#">2. Sélecteurs</a>
+        <a href="#">3. Box Model</a>
+        <a href="#">4. Positionnement</a>
+        <a href="#">5. Flexbox</a>
+        <a href="#">6. Transitions</a>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

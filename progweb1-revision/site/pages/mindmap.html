@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte mentale du module</title>
+<link rel="stylesheet" href="../css/main.css">
+<style>
+  .mm-svg-wrap { background:#0a0e13; border:1px solid var(--line); border-radius:var(--radius); padding:10px; overflow-x:auto; }
+  @media print {
+    .mm-svg-wrap { background:#fff !important; border-color:#ccc !important; }
+  }
+</style>
+</head>
+<body data-active="mm" data-title="mindmap-module" style="--tag-color: var(--c-purple)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-purple)">
+      <span class="eyebrow">Vue globale</span>
+      <h1>Carte mentale — Programmation Web 1</h1>
+      <p class="page-subtitle">Le module entier sur une seule page. Au centre le module, autour les 4 chapitres, et autour de chaque chapitre ses sous-concepts principaux.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-purple)" onclick="window.print()">🖨️ Imprimer la carte</button>
+    </div>
+
+    <div class="mm-svg-wrap">
+      <svg viewBox="0 0 1300 880" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; min-width:1100px;">
+        <!-- connecting lines -->
+        <g stroke-width="2" fill="none">
+          <path d="M650,440 L650,200" stroke="#7ee3b5"/>
+          <path d="M650,440 L1020,300" stroke="#ff8a4c"/>
+          <path d="M650,440 L1020,580" stroke="#5fb3f9"/>
+          <path d="M650,440 L280,300" stroke="#f7d046"/>
+          <!-- ch1 sub branches -->
+          <path d="M650,200 L450,110" stroke="#7ee3b5" opacity="0.6"/>
+          <path d="M650,200 L650,80" stroke="#7ee3b5" opacity="0.6"/>
+          <path d="M650,200 L850,110" stroke="#7ee3b5" opacity="0.6"/>
+          <!-- ch2 sub branches -->
+          <path d="M1020,300 L1180,200" stroke="#ff8a4c" opacity="0.6"/>
+          <path d="M1020,300 L1230,300" stroke="#ff8a4c" opacity="0.6"/>
+          <path d="M1020,300 L1180,400" stroke="#ff8a4c" opacity="0.6"/>
+          <!-- ch3 sub branches -->
+          <path d="M1020,580 L1180,480" stroke="#5fb3f9" opacity="0.6"/>
+          <path d="M1020,580 L1230,580" stroke="#5fb3f9" opacity="0.6"/>
+          <path d="M1020,580 L1180,680" stroke="#5fb3f9" opacity="0.6"/>
+          <!-- ch4 sub branches -->
+          <path d="M280,300 L120,200" stroke="#f7d046" opacity="0.6"/>
+          <path d="M280,300 L70,300" stroke="#f7d046" opacity="0.6"/>
+          <path d="M280,300 L120,400" stroke="#f7d046" opacity="0.6"/>
+        </g>
+
+        <!-- CENTER -->
+        <g>
+          <rect x="540" y="400" width="220" height="80" rx="14" fill="#1c2530" stroke="#b98aff" stroke-width="2.5"/>
+          <text x="650" y="432" text-anchor="middle" fill="#e6edf3" font-family="Space Grotesk" font-weight="700" font-size="17">PROGRAMMATION</text>
+          <text x="650" y="455" text-anchor="middle" fill="#e6edf3" font-family="Space Grotesk" font-weight="700" font-size="17">WEB 1</text>
+        </g>
+
+        <!-- CH1 node (top) -->
+        <g>
+          <rect x="550" y="160" width="200" height="50" rx="10" fill="#16201c" stroke="#7ee3b5" stroke-width="2"/>
+          <text x="650" y="190" text-anchor="middle" fill="#7ee3b5" font-family="Space Grotesk" font-weight="700" font-size="14">CH.1 — Intro Web</text>
+          <!-- sub -->
+          <rect x="370" y="70" width="160" height="42" rx="8" fill="#101418" stroke="#7ee3b5" opacity="0.85"/>
+          <text x="450" y="96" text-anchor="middle" fill="#bfe9d4" font-size="12" font-family="Inter">Client / Serveur</text>
+          <rect x="570" y="40" width="160" height="42" rx="8" fill="#101418" stroke="#7ee3b5" opacity="0.85"/>
+          <text x="650" y="66" text-anchor="middle" fill="#bfe9d4" font-size="12" font-family="Inter">URL &amp; HTTP</text>
+          <rect x="770" y="70" width="160" height="42" rx="8" fill="#101418" stroke="#7ee3b5" opacity="0.85"/>
+          <text x="850" y="96" text-anchor="middle" fill="#bfe9d4" font-size="12" font-family="Inter">Front / Back-end</text>
+        </g>
+
+        <!-- CH2 node (right) -->
+        <g>
+          <rect x="930" y="270" width="180" height="50" rx="10" fill="#231a10" stroke="#ff8a4c" stroke-width="2"/>
+          <text x="1020" y="300" text-anchor="middle" fill="#ff8a4c" font-family="Space Grotesk" font-weight="700" font-size="14">CH.2 — HTML5</text>
+          <rect x="1100" y="170" width="160" height="42" rx="8" fill="#101418" stroke="#ff8a4c" opacity="0.85"/>
+          <text x="1180" y="196" text-anchor="middle" fill="#ffd2ad" font-size="12" font-family="Inter">Structure document</text>
+          <rect x="1150" y="270" width="160" height="42" rx="8" fill="#101418" stroke="#ff8a4c" opacity="0.85"/>
+          <text x="1230" y="296" text-anchor="middle" fill="#ffd2ad" font-size="12" font-family="Inter">Balises sémantiques</text>
+          <rect x="1100" y="370" width="160" height="42" rx="8" fill="#101418" stroke="#ff8a4c" opacity="0.85"/>
+          <text x="1180" y="396" text-anchor="middle" fill="#ffd2ad" font-size="12" font-family="Inter">Formulaires</text>
+        </g>
+
+        <!-- CH3 node (bottom right) -->
+        <g>
+          <rect x="930" y="550" width="180" height="50" rx="10" fill="#0f1f2c" stroke="#5fb3f9" stroke-width="2"/>
+          <text x="1020" y="580" text-anchor="middle" fill="#5fb3f9" font-family="Space Grotesk" font-weight="700" font-size="14">CH.3 — CSS3</text>
+          <rect x="1100" y="450" width="160" height="42" rx="8" fill="#101418" stroke="#5fb3f9" opacity="0.85"/>
+          <text x="1180" y="476" text-anchor="middle" fill="#bcdffd" font-size="12" font-family="Inter">Sélecteurs &amp; Box model</text>
+          <rect x="1150" y="550" width="160" height="42" rx="8" fill="#101418" stroke="#5fb3f9" opacity="0.85"/>
+          <text x="1230" y="576" text-anchor="middle" fill="#bcdffd" font-size="12" font-family="Inter">Positionnement</text>
+          <rect x="1100" y="650" width="160" height="42" rx="8" fill="#101418" stroke="#5fb3f9" opacity="0.85"/>
+          <text x="1180" y="676" text-anchor="middle" fill="#bcdffd" font-size="12" font-family="Inter">Flexbox &amp; transitions</text>
+        </g>
+
+        <!-- CH4 node (left) -->
+        <g>
+          <rect x="160" y="270" width="180" height="50" rx="10" fill="#23210f" stroke="#f7d046" stroke-width="2"/>
+          <text x="250" y="300" text-anchor="middle" fill="#f7d046" font-family="Space Grotesk" font-weight="700" font-size="14">CH.4 — JavaScript</text>
+          <rect x="30" y="170" width="170" height="42" rx="8" fill="#101418" stroke="#f7d046" opacity="0.85"/>
+          <text x="115" y="196" text-anchor="middle" fill="#f3e5a8" font-size="12" font-family="Inter">Variables &amp; contrôle</text>
+          <rect x="-30" y="270" width="170" height="42" rx="8" fill="#101418" stroke="#f7d046" opacity="0.85"/>
+          <text x="55" y="296" text-anchor="middle" fill="#f3e5a8" font-size="12" font-family="Inter">Fonctions</text>
+          <rect x="30" y="370" width="170" height="42" rx="8" fill="#101418" stroke="#f7d046" opacity="0.85"/>
+          <text x="115" y="396" text-anchor="middle" fill="#f3e5a8" font-size="12" font-family="Inter">DOM &amp; événements</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-purple)">Carte détaillée — Chapitre le plus lourd (CSS3)</div>
+    <p class="text-sm text-dim">Le chapitre 3 (CSS3) est le plus dense : syntaxe, sélecteurs, box model, polices, bordures, positionnement, Flexbox, transitions. Voici son détail isolé.</p>
+
+    <div class="mm-svg-wrap">
+      <svg viewBox="0 0 1100 480" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; min-width:900px;">
+        <g stroke="#5fb3f9" stroke-width="2" fill="none" opacity="0.55">
+          <path d="M550,240 L150,80"/>
+          <path d="M550,240 L420,60"/>
+          <path d="M550,240 L680,50"/>
+          <path d="M550,240 L900,90"/>
+          <path d="M550,240 L150,400"/>
+          <path d="M550,240 L420,420"/>
+          <path d="M550,240 L680,430"/>
+          <path d="M550,240 L900,390"/>
+        </g>
+        <rect x="450" y="210" width="200" height="60" rx="12" fill="#0f1f2c" stroke="#5fb3f9" stroke-width="2.5"/>
+        <text x="550" y="248" text-anchor="middle" fill="#5fb3f9" font-family="Space Grotesk" font-weight="700" font-size="16">CSS3</text>
+
+        <g font-family="Inter" font-size="11.5" fill="#bcdffd">
+          <rect x="60" y="50" width="180" height="40" rx="8" fill="#101418" stroke="#5fb3f9"/>
+          <text x="150" y="74" text-anchor="middle">1. Syntaxe &amp; intégration</text>
+          <rect x="330" y="30" width="180" height="40" rx="8" fill="#101418" stroke="#5fb3f9"/>
+          <text x="420" y="54" text-anchor="middle">2. Sélecteurs / classes / id</text>
+          <rect x="590" y="20" width="180" height="40" rx="8" fill="#101418" stroke="#5fb3f9"/>
+          <text x="680" y="44" text-anchor="middle">3. Box model &amp; props</text>
+          <rect x="810" y="65" width="180" height="40" rx="8" fill="#101418" stroke="#5fb3f9"/>
+          <text x="900" y="89" text-anchor="middle">4. Positionnement</text>
+
+          <rect x="60" y="380" width="180" height="40" rx="8" fill="#101418" stroke="#5fb3f9"/>
+          <text x="150" y="404" text-anchor="middle">5. Flexbox</text>
+          <rect x="330" y="400" width="180" height="40" rx="8" fill="#101418" stroke="#5fb3f9"/>
+          <text x="420" y="424" text-anchor="middle">6. Transitions / :hover</text>
+          <rect x="590" y="410" width="180" height="40" rx="8" fill="#101418" stroke="#5fb3f9"/>
+          <text x="680" y="434" text-anchor="middle">Pseudo-éléments</text>
+          <rect x="810" y="370" width="180" height="40" rx="8" fill="#101418" stroke="#5fb3f9"/>
+          <text x="900" y="394" text-anchor="middle">Responsive / Media queries</text>
+        </g>
+      </svg>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>

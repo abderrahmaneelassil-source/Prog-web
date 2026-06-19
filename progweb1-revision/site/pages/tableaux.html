@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableaux comparatifs</title>
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-active="tab" data-title="tableaux-comparatifs" style="--tag-color: var(--c-css)">
+
+<div class="mobile-topbar" id="mobile-topbar-root"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-el"><div id="sidebar-root"></div></aside>
+
+  <main class="main">
+    <div class="page-header" style="--tag-color: var(--c-css)">
+      <span class="eyebrow">Outil de révision</span>
+      <h1>Tableaux comparatifs</h1>
+      <p class="page-subtitle">Le cerveau retient mieux les contrastes que les listes. Tous les concepts qui se ressemblent ou s'opposent, côte à côte.</p>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-primary" style="--tag-color:var(--c-css)" onclick="window.print()">🖨️ Imprimer les tableaux</button>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">Chapitre 1 — Évolution du Web</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Génération</th><th>Caractéristique</th><th>Exemple</th></tr>
+        <tr><td>Web 1.0</td><td>Pages statiques, lecture seule</td><td>Sites vitrines des années 90</td></tr>
+        <tr><td>Web 2.0</td><td>Participation active des utilisateurs</td><td>Blogs, réseaux sociaux, wikis</td></tr>
+        <tr><td>Web 3.0</td><td>Web sémantique, données structurées</td><td>Moteurs de recherche intelligents</td></tr>
+        <tr><td>Web 4.0</td><td>IA, immersif, décentralisé</td><td>Assistants IA, VR/AR, blockchain</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-web)">GET vs POST</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Critère</th><th>GET</th><th>POST</th></tr>
+        <tr><td>Visibilité des données</td><td>Affichées dans l'URL</td><td>Cachées dans le corps de la requête</td></tr>
+        <tr><td>Usage typique</td><td>Lecture / recherche</td><td>Envoi de formulaire, mot de passe</td></tr>
+        <tr><td>Taille des données</td><td>Limitée</td><td>Beaucoup plus grande</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Chapitre 2 — Balises sémantiques vs visuelles</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Sémantique</th><th>Visuelle</th><th>Différence clé</th></tr>
+        <tr><td><code>&lt;strong&gt;</code></td><td><code>&lt;b&gt;</code></td><td>strong = sens d'importance ; b = gras sans signification</td></tr>
+        <tr><td><code>&lt;em&gt;</code></td><td><code>&lt;i&gt;</code></td><td>em = emphase vocale ; i = italique sans signification</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Listes HTML</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Type</th><th>Balise</th><th>Élément enfant</th><th>Cas d'usage</th></tr>
+        <tr><td>Non ordonnée</td><td><code>&lt;ul&gt;</code></td><td><code>&lt;li&gt;</code></td><td>Éléments sans ordre particulier</td></tr>
+        <tr><td>Ordonnée</td><td><code>&lt;ol&gt;</code></td><td><code>&lt;li&gt;</code></td><td>Étapes numérotées</td></tr>
+        <tr><td>Définitions</td><td><code>&lt;dl&gt;</code></td><td><code>&lt;dt&gt;</code> + <code>&lt;dd&gt;</code></td><td>Glossaire, terme + définition</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-html)">Types d'input les plus utilisés</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>type</th><th>Sélection</th><th>Comportement</th></tr>
+        <tr><td><code>radio</code></td><td>Choix UNIQUE</td><td>Même <code>name</code> obligatoire pour grouper</td></tr>
+        <tr><td><code>checkbox</code></td><td>Choix MULTIPLE</td><td>Indépendantes même avec le même name</td></tr>
+        <tr><td><code>select</code></td><td>Choix dans une liste déroulante</td><td><code>&lt;option&gt;</code> par choix, <code>multiple</code> pour sélection multiple</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">Chapitre 3 — Les 3 méthodes CSS</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Méthode</th><th>Où</th><th>Portée</th><th>Priorité</th></tr>
+        <tr><td>Inline</td><td>Attribut <code>style=""</code> sur la balise</td><td>1 seul élément</td><td>Très haute</td></tr>
+        <tr><td>Interne</td><td><code>&lt;style&gt;</code> dans <code>&lt;head&gt;</code></td><td>Toute la page</td><td>Moyenne</td></tr>
+        <tr><td>Externe</td><td>Fichier <code>.css</code> lié</td><td>Plusieurs pages</td><td>Moyenne, mais réutilisable (bonne pratique)</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">Les 4 positions CSS</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Valeur</th><th>Référence de positionnement</th><th>Reste dans le flux ?</th></tr>
+        <tr><td><code>relative</code></td><td>Sa propre position naturelle</td><td>Oui, espace conservé</td></tr>
+        <tr><td><code>absolute</code></td><td>Ancêtre positionné le plus proche</td><td>Non, retiré du flux</td></tr>
+        <tr><td><code>fixed</code></td><td>Fenêtre du navigateur (viewport)</td><td>Non, ignore le scroll</td></tr>
+        <tr><td><code>sticky</code></td><td>Hybride relative → fixed au scroll</td><td>Oui jusqu'au seuil</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">Unités de taille de police</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Unité</th><th>Relative à</th><th>Avantage</th><th>Inconvénient</th></tr>
+        <tr><td><code>px</code></td><td>Rien (fixe)</td><td>Précis, prévisible</td><td>Ne s'adapte pas aux préférences utilisateur</td></tr>
+        <tr><td><code>em</code></td><td>Élément parent direct</td><td>S'adapte au contexte local</td><td>S'accumule dans les éléments imbriqués</td></tr>
+        <tr><td><code>rem</code></td><td>Racine <code>&lt;html&gt;</code></td><td>Cohérent partout, recommandé</td><td>Moins intuitif au début</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-css)">justify-content vs align-items (Flexbox)</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Propriété</th><th>Axe contrôlé</th><th>Valeurs courantes</th></tr>
+        <tr><td><code>justify-content</code></td><td>Axe PRINCIPAL (direction du flex-direction)</td><td>flex-start, center, space-between, space-around</td></tr>
+        <tr><td><code>align-items</code></td><td>Axe SECONDAIRE (perpendiculaire)</td><td>flex-start, center, stretch, baseline</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-js)">Chapitre 4 — var / let / const</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Mot-clé</th><th>Portée</th><th>Réassignable</th><th>Recommandation</th></tr>
+        <tr><td><code>var</code></td><td>Fonction</td><td>Oui</td><td>À éviter</td></tr>
+        <tr><td><code>let</code></td><td>Bloc</td><td>Oui</td><td>Pour les variables qui changent</td></tr>
+        <tr><td><code>const</code></td><td>Bloc</td><td>Non (contenu objet/tableau modifiable)</td><td>Par défaut, sauf si réassignation nécessaire</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-js)">== vs ===</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Opérateur</th><th>Compare</th><th>Exemple</th><th>Résultat</th></tr>
+        <tr><td><code>==</code></td><td>Valeur, avec conversion de type</td><td><code>"5" == 5</code></td><td><code>true</code></td></tr>
+        <tr><td><code>===</code></td><td>Valeur ET type, sans conversion</td><td><code>"5" === 5</code></td><td><code>false</code></td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-js)">textContent vs innerHTML</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Propriété</th><th>Interprète le HTML inséré ?</th><th>Risque</th></tr>
+        <tr><td><code>textContent</code></td><td>Non — affiche les balises telles quelles</td><td>Aucun, toujours sûr</td></tr>
+        <tr><td><code>innerHTML</code></td><td>Oui — exécute/affiche le HTML</td><td>Risque d'injection si contenu non fiable</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title" style="--tag-color:var(--c-js)">querySelector vs querySelectorAll vs getElementById</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tr><th>Méthode</th><th>Sélecteur accepté</th><th>Retour</th></tr>
+        <tr><td><code>getElementById</code></td><td>id seul, sans #</td><td>Un élément ou null</td></tr>
+        <tr><td><code>querySelector</code></td><td>Tout sélecteur CSS</td><td>Le premier élément trouvé ou null</td></tr>
+        <tr><td><code>querySelectorAll</code></td><td>Tout sélecteur CSS</td><td>Une NodeList de tous les éléments</td></tr>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<script src="../js/layout.js"></script>
+</body>
+</html>
